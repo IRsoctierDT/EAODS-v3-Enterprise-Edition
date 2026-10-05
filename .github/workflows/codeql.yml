@@ -44,3 +44,9 @@ jobs:
         uses: github/codeql-action/analyze@cdf488f595d80d6e07e03d4674febd5ab45fa938 # v4.37.9
         with:
           category: "/language:${{ matrix.language }}"
+          # This private repository does not currently have GitHub code
+          # scanning enabled. Run the full analysis without attempting the
+          # SARIF upload so the workflow validates successfully instead of
+          # failing on an unavailable repository feature.
+          upload: never
+          output: codeql-results

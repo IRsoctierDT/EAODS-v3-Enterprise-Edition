@@ -1,7 +1,7 @@
 ---
 title: EAODS Threat Model Library — Scope, Method and Register
 document_id: EAODS-SEC-THR-001
-version: 1.0.0
+version: 1.1.0
 status: proposed
 owner: Enterprise Cyber Command
 review_gate: Security Architecture Review Board and Program Owner approval
@@ -10,6 +10,7 @@ related:
   - THR-0001
   - THR-0002
   - THR-0003
+  - THR-0004
   - PAT-0001
   - PAT-0003
   - PAT-0004
@@ -106,8 +107,9 @@ Entries likewise invent no metrics. Where a measure is needed, entries cite one 
 | THR-0001 | Compromised Service Identity | Presented identity versus actual identity | EAODS-CTRL-000184 · PAT-0001 · PAT-0004 · RUN-0001 | A credential is valid between issuance and theft-detection; issuer compromise is the highest-impact scenario |
 | THR-0002 | LLM Instruction Injection | Model output versus authorized instruction | PAT-0001 · PAT-0003 · RUN-0003 · EAODS-CTRL-000184 | Injection that steers an agent *within* its authorized scopes is not blocked by authorization |
 | THR-0003 | Assurance Evidence Tampering | What happened versus what is reported | PAT-0003 · RUN-0003 · Volume 11 evidence requirement | A privileged actor controlling both an activity and its telemetry can hold a consistent false picture |
+| THR-0004 | Unmanaged External Attack Surface Exposure | Discovered internet-facing asset versus governed asset inventory | PAT-0001 · PAT-0003 · RUN-0003 · EAODS-CTRL-000184 · Volume 4 certificate lifecycle | An asset is exposed and unknown until discovery reaches it; DNS-record and third-party scenarios are unmapped (findings F-1, F-2) |
 
-All three entries are owned by Enterprise Cyber Command and carry Approved status. Their `mitigates` edges are registered in the relationship graph, and THR-0001 additionally carries a `governed_by` edge to STD-0001. Entries added under this document inherit the same obligation.
+THR-0001 to THR-0003 are owned by Enterprise Cyber Command and carry Approved status. THR-0004, the first entry authored under this document, carries Proposed status until it passes the Enterprise Cyber Command review in section 7, step 6; it is listed here because the identifier is minted at authoring (step 4), and it opens two unmapped-mitigation findings that are reported as open, not as accepted. Every entry's `mitigates` edges are registered in the relationship graph, and THR-0001 and THR-0004 additionally carry a `governed_by` edge to STD-0001. Entries added under this document inherit the same obligation.
 
 ## 5. Coverage analysis
 
@@ -122,19 +124,19 @@ The detection engineering framework defines eight detection categories. Mapping 
 | Insider threat — behavioural anomalies | THR-0003 | Partial; concealment only, not exfiltration or sabotage |
 | Data protection — unauthorized access or exfiltration | THR-0002 (escalation scenario) | Partial; exfiltration appears as an outcome, never as a boundary |
 | Endpoint — host compromise indicators | None | Gap |
-| Network — lateral movement and communications | None | Gap |
-| Cloud — cloud platform misuse | None | Gap |
+| Network — lateral movement and communications | THR-0004 (exposed services) | Partial; external exposure only, not lateral movement |
+| Cloud — cloud platform misuse | THR-0004 (public cloud resources) | Partial; unregistered exposure only, not misuse of registered resources |
 | Application — business application abuse | None | Gap |
 
 ### 5.2 Against the intelligence domains and exposure lifecycle
 
 The threat-intelligence architecture defines six intelligence domains: strategic, operational, tactical, technical, exposure and business. The register is boundary-derived and serves the tactical domain well, because each entry yields detection requirements directly. It does not serve the exposure domain at all, because no entry takes attack-surface discovery as its starting point, and it serves the technical domain only indirectly, because no entry is anchored to vulnerability or indicator material.
 
-Against the exposure management lifecycle — discover, validate, prioritize, mobilize, remediate, verify, measure — the library contributes to *validate* and *prioritize* for the three boundaries it covers, and contributes nothing to *discover*. This is the clearest structural gap in the library and the reason the highest-priority backlog candidates are discovery-anchored.
+Against the exposure management lifecycle — discover, validate, prioritize, mobilize, remediate, verify, measure — THR-0001 to THR-0003 contribute to *validate* and *prioritize* for the boundaries they cover, and contribute nothing to *discover*. That was the clearest structural gap in the library and the reason the highest-priority backlog candidates are discovery-anchored. THR-0004 is the first discovery-anchored entry: it takes the External Attack Surface Management discovery set as its scope and makes the linkage from *discover* to *prioritize* an explicit boundary. The exposure domain is now served for the external surface; the internal surface remains a gap until the Band 2 internal attack surface candidate is authored.
 
 ### 5.3 Structural observations
 
-1. **Every approved entry is a control-plane entry.** Identity issuance, agent authorization and assurance reporting are all platform-internal. The library holds no entry for the data plane the platform operates on.
+1. **Every approved entry is a control-plane entry.** Identity issuance, agent authorization and assurance reporting are all platform-internal. THR-0004, once approved, is the first entry whose boundary faces outward, but the library still holds no entry for the data plane the platform operates on.
 2. **Detection dependency is undeclared.** All three entries name assurance hooks; none names the telemetry sources those hooks require. Under section 3.4 this is now a defect, and the three entries are scheduled for an assumptions-register amendment at their next review — not a re-authoring.
 3. **No entry is exercise-derived.** Adversary emulation validates detection coverage, alert quality, analyst workflows, evidence generation, incident-response readiness and telemetry completeness, yet none of that has produced a library entry. Exercise findings currently terminate in the purple team findings register instead of feeding durable boundary analysis back into Design.
 
@@ -152,12 +154,11 @@ AI-assisted analysis may cluster candidates and recommend sequencing, but those 
 
 | Candidate threat model | Primary trust boundary | Derived from |
 |---|---|---|
-| Unmanaged External Attack Surface Exposure | Discovered internet-facing asset versus governed enterprise asset inventory | External attack surface management: internet-facing assets, exposed services, public cloud resources, DNS records, certificate inventories, third-party exposures, forgotten infrastructure, shadow IT |
 | Detection Coverage Gap and Silent Detection Failure | Expected detection coverage versus actual detection coverage | Detection lifecycle performance monitoring; coverage-gap and telemetry-health reporting; false-negative estimate as a required metric |
 | Detection Content Integrity in the Detection-as-Code Repository | Approved detection content versus deployed detection content | Detection-as-code standard: version control, peer review, validation status, and the revision-or-retirement stage of the detection lifecycle |
 | Threat Intelligence Poisoning and Confidence Laundering | Unverified external intelligence versus operationally actionable intelligence | Intelligence source inventory and the rule that every source carries a confidence rating and provenance record; intelligence quality levels TI-0 through TI-5 |
 
-Each Band 1 candidate closes a gap named in section 5 and has a blocked consumer today: attack-surface discovery has no boundary analysis to prioritize against, and detection engineering has no model describing the failure of detection itself.
+Each Band 1 candidate closes a gap named in section 5 and has a blocked consumer today: detection engineering has no model describing the failure of detection itself, and intelligence consumers have no model of the intelligence they act on being wrong. The former first candidate, Unmanaged External Attack Surface Exposure, has been authored as THR-0004 and leaves the backlog.
 
 ### 6.3 Band 2 — scheduled
 

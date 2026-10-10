@@ -4,6 +4,15 @@
 
 ### Added
 
+- THR-0004 Unmanaged External Attack Surface Exposure (Proposed), the first
+  discovery-anchored threat model and the first entry authored under the
+  library method: six outcome-stated scenarios, mitigations mapped to
+  PAT-0001, PAT-0003, RUN-0003 and EAODS-CTRL-000184, an assumptions register,
+  and two open unmapped-mitigation findings (F-1 DNS record lifecycle, F-2
+  third-party exposure inventory). The library register, detection-taxonomy
+  coverage (Network and Cloud now partial), exposure-lifecycle analysis and
+  Band 1 backlog are updated to 1.1.0, and four `mitigates` edges plus a
+  `governed_by` edge are registered in the knowledge graph.
 - OpenSSF Best Practices passing-level self-assessment (67 criteria: 51 met,
   13 not applicable, 3 pending the licensing decision) published as a
   governance document, ready for transcription into a bestpractices.dev badge

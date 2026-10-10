@@ -98,6 +98,7 @@ nav:
       - THR-0001 Compromised Service Identity: threat-models/THR-0001-compromised-service-identity.md
       - THR-0002 LLM Instruction Injection: threat-models/THR-0002-llm-instruction-injection.md
       - THR-0003 Assurance Evidence Tampering: threat-models/THR-0003-assurance-evidence-tampering.md
+      - THR-0004 Unmanaged External Attack Surface: threat-models/THR-0004-unmanaged-external-attack-surface.md
   - Reference Implementations:
       - Implementation Index: reference-implementations/index.md
       - Implementation Guide: reference-implementations/implementation-guide.md

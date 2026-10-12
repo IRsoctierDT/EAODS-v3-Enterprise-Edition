@@ -1,0 +1,24 @@
+{
+  "records": [
+    {"name": "www.example.com", "type": "CNAME", "targets": ["app.example.net"],
+     "owning_service": "SVC-00387", "linked_asset": "KG-000942",
+     "accountable_owner": "Platform Engineering", "change_reference": "CHG-EXAMPLE-0001",
+     "lifecycle_state": "Active", "last_verified": "2026-10-12T06:00:00Z"},
+    {"name": "api.example.com", "type": "A", "targets": ["192.0.2.11"],
+     "owning_service": "SVC-00412", "linked_asset": "KG-000943",
+     "accountable_owner": "Platform Engineering", "change_reference": "CHG-EXAMPLE-0002",
+     "lifecycle_state": "Active", "last_verified": "2026-10-12T06:00:00Z"},
+    {"name": "legacy.example.com", "type": "CNAME", "targets": ["old-app.example.net"],
+     "owning_service": "SVC-00387", "linked_asset": "KG-000944",
+     "accountable_owner": "Platform Engineering", "change_reference": "CHG-EXAMPLE-0003",
+     "lifecycle_state": "Active", "last_verified": "2026-10-12T06:00:00Z"},
+    {"name": "v6.example.com", "type": "AAAA", "targets": ["2001:db8::20"],
+     "owning_service": "SVC-00412", "linked_asset": "KG-000945",
+     "accountable_owner": "Platform Engineering", "change_reference": "CHG-EXAMPLE-0004",
+     "lifecycle_state": "Active", "last_verified": "2026-09-01T00:00:00Z"},
+    {"name": "example.com", "type": "MX", "targets": ["10 mail.example.com"],
+     "owning_service": "SVC-00412", "linked_asset": "KG-000946",
+     "accountable_owner": "Messaging Operations", "change_reference": "CHG-EXAMPLE-0005",
+     "lifecycle_state": "Active", "last_verified": "2026-10-12T06:00:00Z"}
+  ]
+}

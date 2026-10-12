@@ -1,0 +1,12 @@
+{
+  "zone": "example.com",
+  "exported_at": "2026-10-12T11:00:00Z",
+  "records": [
+    {"name": "www.example.com.", "type": "CNAME", "values": ["app.example.net."]},
+    {"name": "api.example.com", "type": "A", "values": ["192.0.2.10"]},
+    {"name": "legacy.example.com", "type": "CNAME", "values": ["old-app.example.net"]},
+    {"name": "shadow.example.com", "type": "A", "values": ["192.0.2.66"]},
+    {"name": "v6.example.com", "type": "AAAA", "values": ["2001:db8::20"]},
+    {"name": "example.com", "type": "MX", "values": ["10 mail.example.com."]}
+  ]
+}

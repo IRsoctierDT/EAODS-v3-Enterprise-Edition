@@ -12,6 +12,7 @@ Patterns are normative once approved: new designs that face a problem covered by
 | [PAT-0002](PAT-0002-error-budget-gated-delivery.md) | Error-Budget-Gated Delivery | Volume 10 | Operations |
 | [PAT-0003](PAT-0003-continuous-assurance-evidence-pipeline.md) | Continuous Assurance Evidence Pipeline | Volumes 9–11 | Assurance |
 | [PAT-0004](PAT-0004-governed-recovery-orchestration.md) | Governed Recovery Orchestration | Volume 9 | Resilience |
+| [PAT-0005](PAT-0005-dns-record-lifecycle-governance.md) | DNS Record Lifecycle Governance *(Proposed)* | Volume 4 lifecycle model, Volumes 2/6/11, v6.3 EASM; THR-0004 F-1 | Exposure management |
 
 ## Pattern entry structure
 

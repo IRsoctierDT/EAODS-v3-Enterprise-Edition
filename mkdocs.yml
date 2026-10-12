@@ -79,6 +79,7 @@ nav:
       - PAT-0002 Error-Budget-Gated Delivery: patterns/PAT-0002-error-budget-gated-delivery.md
       - PAT-0003 Continuous Assurance Evidence Pipeline: patterns/PAT-0003-continuous-assurance-evidence-pipeline.md
       - PAT-0004 Governed Recovery Orchestration: patterns/PAT-0004-governed-recovery-orchestration.md
+      - PAT-0005 DNS Record Lifecycle Governance: patterns/PAT-0005-dns-record-lifecycle-governance.md
   - Runbooks:
       - Runbook Library: runbooks/index.md
       - RUN-0001 Service Recovery Execution: runbooks/RUN-0001-service-recovery-execution.md

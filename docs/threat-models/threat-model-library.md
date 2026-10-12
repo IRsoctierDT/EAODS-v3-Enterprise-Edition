@@ -30,7 +30,7 @@ related:
 
 ## 1. Purpose and standing
 
-This document governs the threat-model library as a whole. It fixes the modeling method every entry must follow, publishes the register of approved entries together with a coverage analysis, and maintains the prioritized backlog of candidate models awaiting authoring.
+This document governs the threat-model library as a whole. It fixes the modeling method every entry must follow, publishes the register of entries and their approval status together with a coverage analysis, and maintains the prioritized backlog of candidate models awaiting authoring.
 
 Individual entries (`THR-` identifiers) state what an attacker achieves against one trust boundary and how the platform resists. This document states how those entries are produced, how completeness of the library is judged, and what is written next. The separation is deliberate: an entry can be correct while the library remains incomplete, and only a library-level artifact makes that incompleteness visible.
 
@@ -38,7 +38,7 @@ Threat modeling sits in the Design pillar of the Enterprise Operating Model as a
 
 ## 2. Scope and non-goals
 
-In scope: the authoring method; the register of approved entries; coverage analysis against the Domain 03 source authorities; the candidate backlog and its prioritization. The following are permanently out of scope.
+In scope: the authoring method; the register of entries and their approval status; coverage analysis against the Domain 03 source authorities; the candidate backlog and its prioritization. The following are permanently out of scope.
 
 - **Offensive content.** Entries state what an attacker achieves and how the platform resists — never how to reproduce the attack. This is the lawful-lab scope already declared by the library index.
 - **Detection logic.** Detections are governed enterprise assets with their own engineering lifecycle. A threat model states the detection *requirement*; the detection engineering function owns the content that satisfies it.
@@ -100,14 +100,14 @@ No entry asserts a MITRE ATT&CK technique identifier. The Domain 03 units requir
 
 Entries likewise invent no metrics. Where a measure is needed, entries cite one the platform already requires — detection latency, false-positive rate, false-negative estimate, telemetry completeness, validation success rate, analyst acceptance rate, evidence completeness, unauthorized action attempts.
 
-## 4. Register of approved entries
+## 4. Register of entries and approval status
 
-| ID | Entry | Trust boundary | Mitigation anchors | Standing residual risk |
-|---|---|---|---|---|
-| THR-0001 | Compromised Service Identity | Presented identity versus actual identity | EAODS-CTRL-000184 · PAT-0001 · PAT-0004 · RUN-0001 | A credential is valid between issuance and theft-detection; issuer compromise is the highest-impact scenario |
-| THR-0002 | LLM Instruction Injection | Model output versus authorized instruction | PAT-0001 · PAT-0003 · RUN-0003 · EAODS-CTRL-000184 | Injection that steers an agent *within* its authorized scopes is not blocked by authorization |
-| THR-0003 | Assurance Evidence Tampering | What happened versus what is reported | PAT-0003 · RUN-0003 · Volume 11 evidence requirement | A privileged actor controlling both an activity and its telemetry can hold a consistent false picture |
-| THR-0004 | Unmanaged External Attack Surface Exposure | Discovered internet-facing asset versus governed asset inventory | PAT-0001 · PAT-0003 · RUN-0003 · EAODS-CTRL-000184 · Volume 4 certificate lifecycle | An asset is exposed and unknown until discovery reaches it; DNS-record and third-party scenarios are unmapped (findings F-1, F-2) |
+| ID | Status | Entry | Trust boundary | Mitigation anchors | Standing residual risk |
+|---|---|---|---|---|---|
+| THR-0001 | Approved | Compromised Service Identity | Presented identity versus actual identity | EAODS-CTRL-000184 · PAT-0001 · PAT-0004 · RUN-0001 | A credential is valid between issuance and theft-detection; issuer compromise is the highest-impact scenario |
+| THR-0002 | Approved | LLM Instruction Injection | Model output versus authorized instruction | PAT-0001 · PAT-0003 · RUN-0003 · EAODS-CTRL-000184 | Injection that steers an agent *within* its authorized scopes is not blocked by authorization |
+| THR-0003 | Approved | Assurance Evidence Tampering | What happened versus what is reported | PAT-0003 · RUN-0003 · Volume 11 evidence requirement | A privileged actor controlling both an activity and its telemetry can hold a consistent false picture |
+| THR-0004 | Proposed | Unmanaged External Attack Surface Exposure | Discovered internet-facing asset versus governed asset inventory | PAT-0001 · PAT-0003 · RUN-0003 · EAODS-CTRL-000184 · Volume 4 certificate lifecycle | An asset is exposed and unknown until discovery reaches it; DNS-record and third-party scenarios are unmapped (findings F-1, F-2) |
 
 THR-0001 to THR-0003 are owned by Enterprise Cyber Command and carry Approved status. THR-0004, the first entry authored under this document, carries Proposed status until it passes the Enterprise Cyber Command review in section 7, step 6; it is listed here because the identifier is minted at authoring (step 4), and it opens two unmapped-mitigation findings that are reported as open, not as accepted. Every entry's `mitigates` edges are registered in the relationship graph, and THR-0001 and THR-0004 additionally carry a `governed_by` edge to STD-0001. Entries added under this document inherit the same obligation.
 
@@ -124,15 +124,15 @@ The detection engineering framework defines eight detection categories. Mapping 
 | Insider threat — behavioural anomalies | THR-0003 | Partial; concealment only, not exfiltration or sabotage |
 | Data protection — unauthorized access or exfiltration | THR-0002 (escalation scenario) | Partial; exfiltration appears as an outcome, never as a boundary |
 | Endpoint — host compromise indicators | None | Gap |
-| Network — lateral movement and communications | THR-0004 (exposed services) | Partial; external exposure only, not lateral movement |
-| Cloud — cloud platform misuse | THR-0004 (public cloud resources) | Partial; unregistered exposure only, not misuse of registered resources |
+| Network — lateral movement and communications | THR-0004 (Proposed; exposed services) | Proposed partial coverage; external exposure only, not lateral movement |
+| Cloud — cloud platform misuse | THR-0004 (Proposed; public cloud resources) | Proposed partial coverage; unregistered exposure only, not misuse of registered resources |
 | Application — business application abuse | None | Gap |
 
 ### 5.2 Against the intelligence domains and exposure lifecycle
 
-The threat-intelligence architecture defines six intelligence domains: strategic, operational, tactical, technical, exposure and business. The register is boundary-derived and serves the tactical domain well, because each entry yields detection requirements directly. It does not serve the exposure domain at all, because no entry takes attack-surface discovery as its starting point, and it serves the technical domain only indirectly, because no entry is anchored to vulnerability or indicator material.
+The threat-intelligence architecture defines six intelligence domains: strategic, operational, tactical, technical, exposure and business. The register is boundary-derived and serves the tactical domain well, because each entry yields detection requirements directly. The approved entries do not yet serve the exposure domain; Proposed THR-0004 introduces external attack-surface discovery analysis pending review, and it serves the technical domain only indirectly, because no entry is anchored to vulnerability or indicator material.
 
-Against the exposure management lifecycle — discover, validate, prioritize, mobilize, remediate, verify, measure — THR-0001 to THR-0003 contribute to *validate* and *prioritize* for the boundaries they cover, and contribute nothing to *discover*. That was the clearest structural gap in the library and the reason the highest-priority backlog candidates are discovery-anchored. THR-0004 is the first discovery-anchored entry: it takes the External Attack Surface Management discovery set as its scope and makes the linkage from *discover* to *prioritize* an explicit boundary. The exposure domain is now served for the external surface; the internal surface remains a gap until the Band 2 internal attack surface candidate is authored.
+Against the exposure management lifecycle — discover, validate, prioritize, mobilize, remediate, verify, measure — THR-0001 to THR-0003 contribute to *validate* and *prioritize* for the boundaries they cover, and contribute nothing to *discover*. That was the clearest structural gap in the library and the reason the highest-priority backlog candidates are discovery-anchored. THR-0004 is the first discovery-anchored entry: it takes the External Attack Surface Management discovery set as its scope and makes the linkage from *discover* to *prioritize* an explicit boundary. Proposed coverage now addresses the external surface, but approved coverage remains unchanged until the review gate passes; the internal surface remains a gap until the Band 2 internal attack surface candidate is authored.
 
 ### 5.3 Structural observations
 
@@ -142,7 +142,7 @@ Against the exposure management lifecycle — discover, validate, prioritize, mo
 
 ## 6. Candidate backlog
 
-Candidates are named descriptively. No `THR-` identifier is assigned until an entry has been authored and has passed review, so that the register never contains reserved-but-empty numbers.
+Candidates are named descriptively. A `THR-` identifier is assigned after authoring, at section 7 step 4; it does not confer approval. Authored entries remain Proposed until review passes, and the register never contains reserved-but-empty numbers.
 
 ### 6.1 Prioritization method
 
@@ -194,6 +194,12 @@ Band 3 candidates are real but currently have either strong compensating governa
 5. **Validation** — documentation validation, identifier validation under STD-0001, and relationship validation under STD-0002; unmapped mitigations fail the gate.
 6. **Review** — Enterprise Cyber Command review, then the gate named in this document's front matter for any change to the method or the coverage baseline.
 7. **Maintenance** — re-review when a stated assumption fails, when a mapped mitigation changes, or when an exercise produces a finding against the modeled boundary.
+
+### Pending governance disposition for THR-0004
+
+Automated documentation checks establish structural validity; they do not override step 5's rule that unmapped mitigations fail the gate. F-1 and F-2 remain open, tracked in [issue #86](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition/issues/86) and [issue #87](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition/issues/87). PR #85 remains Draft and THR-0004 remains Proposed.
+
+Enterprise Cyber Command, followed by the Security Architecture Review Board and Program Owner gate named in the front matter, must record whether a Proposed entry with tracked open findings may merge as non-approved documentation or whether registration of the missing mitigations must precede merge. No exception or change to the gate is granted by this amendment. The recorded decision must distinguish permission to merge documentation, approval of the threat model, and closure or acceptance of each finding. Until that disposition is recorded, the unmapped-mitigation gate remains unresolved.
 
 ## 8. Reporting
 

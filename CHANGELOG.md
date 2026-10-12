@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Changed
+
+- PR #85 separates Proposed THR-0004 coverage from approved coverage, reconciles
+  identifier assignment at authoring, and exposes status in the library register.
+  The unmapped-mitigation gate remains unresolved pending a recorded human
+  governance disposition; F-1 and F-2 corrective workflows are tracked in issues
+  #86 and #87 and the roadmap. No approval or finding closure is asserted.
+
 ### Added
 
 - THR-0004 Unmanaged External Attack Surface Exposure (Proposed), the first

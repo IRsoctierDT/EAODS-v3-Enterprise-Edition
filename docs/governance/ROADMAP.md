@@ -42,3 +42,11 @@
 - [x] Historical migration-control baseline (Unified Historical Corpus registered under docs/history/)
 - [x] Agent operating manual (AGENTS.md / CLAUDE.md) governing autonomous AI work
 - [x] Full historical migration — all 18 corpus exceptions closed (2026-08-03); v17.3 Volumes 1–12 published in `docs/frameworks/EAODS-v17.3/`; historical corpora and band transmissions registered under `history/` with accepted reconstructions
+
+## THR-0004 governance and remediation
+
+- [ ] Record Enterprise Cyber Command review and Security Architecture Review Board / Program Owner disposition for Proposed THR-0004 and its coverage baseline (PR #85).
+- [ ] Resolve F-1 DNS lifecycle through a registered control or pattern and validation evidence ([issue #86](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition/issues/86)).
+- [ ] Resolve F-2 third-party exposure inventory through a registered control or pattern and validation evidence ([issue #87](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition/issues/87)).
+
+Implementation assignees and target dates remain pending Enterprise Cyber Command triage. These items are open; documentation validation does not close them.

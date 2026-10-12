@@ -102,7 +102,9 @@ flowchart TD
 
 ## Validation status
 
-This pattern is a design. It has not been implemented or validated, and it does not by itself mitigate THR-0004 scenario 3. Finding F-1 stays open until the closure criteria recorded in THR-0004 are met, including validation with retained evidence and a recorded review decision.
+This pattern is a design. It has not been implemented or validated, and it does not by itself mitigate THR-0004 scenario 3.
+
+A read-only reference implementation of the section 4 reconciliation is in the repository at `tools/dns_reconcile/`. It classifies orphaned, dangling, drifted and stale-verification records, fails closed on invalid input, and emits one integrity-hashed evidence record per run for PAT-0003. The tool can produce validation evidence; it has not yet been run against enterprise zones, so no validation evidence exists. Finding F-1 stays open until the closure criteria recorded in THR-0004 are met, including validation with retained evidence and a recorded review decision.
 
 ## Governing controls
 

@@ -12,6 +12,15 @@
 
 ### Added
 
+- Read-only DNS reconciliation tool `tools/dns_reconcile/`, the reference
+  implementation of PAT-0005 section 4 for THR-0004 finding F-1 (issue #86).
+  It classifies orphaned, dangling, drifted and stale-verification records
+  from JSON zone exports, ownership records and Knowledge Graph asset state;
+  rejects invalid input and fails closed with a `failed` evidence record; and
+  writes one SHA-256 integrity-sealed evidence record per run, never
+  overwriting an existing file. Standard library only; 26 unit tests run in
+  the `validate` CI check and `scripts/run_checks.sh`. F-1 remains open: no
+  evidence from enterprise zones exists yet.
 - PAT-0005 DNS Record Lifecycle Governance (Proposed), the designed mitigation
   for THR-0004 finding F-1 (issue #86): record ownership and Knowledge Graph
   asset linkage, a five-state lifecycle, retirement sequencing that removes and

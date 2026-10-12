@@ -47,6 +47,8 @@ Under the library method a threat with no mapped mitigation is a finding, not a 
 - **F-1 — DNS record lifecycle is ungoverned.** Volume 4 governs the certificate lifecycle; nothing equivalent exists for DNS records. Resolution requires a control or pattern that retires a name together with the resource it points to, registered under STD-0001 before this scenario can be marked mitigated.
 - **F-2 — Third-party exposure has no inventory obligation.** Resolution requires a control placing supplier-operated, enterprise-attributable assets into the discovery set and the Knowledge Graph.
 
+Corrective workflows: [F-1 / issue #86](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition/issues/86) and [F-2 / issue #87](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition/issues/87). Enterprise Cyber Command is the accountable governance owner; implementation assignees and target dates await owner triage. Merge eligibility remains pending the library section 7 governance disposition.
+
 Neither finding is closed by this entry, and neither may be closed by recording a risk acceptance in its place without the human approval that risk acceptance requires.
 
 ### Assumptions register

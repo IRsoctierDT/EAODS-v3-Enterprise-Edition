@@ -42,17 +42,20 @@ edges:
   - { subject: EAODS-CTRL-000184, type: mitigates, object: THR-0004 }
   - { subject: PAT-0003, type: mitigates, object: THR-0004 }
   - { subject: RUN-0003, type: mitigates, object: THR-0004 }
+  - { subject: PAT-0005, type: mitigates, object: THR-0004 }  # design only; F-1 open until validated
 
   # Evidence flows
   - { subject: PAT-0001, type: emits_evidence_to, object: PAT-0003 }
   - { subject: PAT-0002, type: emits_evidence_to, object: PAT-0003 }
   - { subject: PAT-0004, type: emits_evidence_to, object: PAT-0003 }
+  - { subject: PAT-0005, type: emits_evidence_to, object: PAT-0003 }
   - { subject: RUN-0001, type: emits_evidence_to, object: PAT-0003 }
   - { subject: RUN-0002, type: emits_evidence_to, object: PAT-0003 }
   - { subject: RUN-0003, type: emits_evidence_to, object: PAT-0003 }
 
   # Governance chain
   - { subject: PAT-0001, type: governed_by, object: STD-0001 }
+  - { subject: PAT-0005, type: governed_by, object: STD-0001 }
   - { subject: RUN-0001, type: governed_by, object: STD-0001 }
   - { subject: THR-0001, type: governed_by, object: STD-0001 }
   - { subject: THR-0004, type: governed_by, object: STD-0001 }

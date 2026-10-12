@@ -12,6 +12,15 @@
 
 ### Added
 
+- PAT-0005 DNS Record Lifecycle Governance (Proposed), the designed mitigation
+  for THR-0004 finding F-1 (issue #86): record ownership and Knowledge Graph
+  asset linkage, a five-state lifecycle, retirement sequencing that removes and
+  verifies a name before its resource is released, and reconciliation that
+  routes orphaned, dangling and drifted records to RUN-0003. Registered under
+  STD-0001 with `mitigates`, `emits_evidence_to` and `governed_by` edges.
+  THR-0004 gains an F-1 closure record with every field pending human triage.
+  F-1 remains Open / Unmitigated: no implementation or validation evidence
+  exists, and no review decision is asserted.
 - THR-0004 Unmanaged External Attack Surface Exposure (Proposed), the first
   discovery-anchored threat model and the first entry authored under the
   library method: six outcome-stated scenarios, mitigations mapped to

@@ -11,6 +11,7 @@ Threat models are defensive artifacts: they exist so that controls are placed wh
 | [THR-0001](THR-0001-compromised-service-identity.md) | Compromised Service Identity | Service-to-service trust | Volume 8/11, PAT-0001 |
 | [THR-0002](THR-0002-llm-instruction-injection.md) | LLM Instruction Injection | Model output to privileged action | Volume 11 (Automation domain) |
 | [THR-0003](THR-0003-assurance-evidence-tampering.md) | Assurance Evidence Tampering | Operations to assurance reporting | Volumes 9–11, PAT-0003 |
+| [THR-0004](THR-0004-unmanaged-external-attack-surface.md) | Unmanaged External Attack Surface Exposure *(Proposed)* | Discovered internet-facing asset to governed asset inventory | v6.3 EASM, Volumes 2/4/6/11 |
 
 ## Entry structure
 

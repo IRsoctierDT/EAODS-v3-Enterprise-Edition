@@ -38,6 +38,10 @@ edges:
   - { subject: RUN-0003, type: mitigates, object: THR-0002 }
   - { subject: PAT-0003, type: mitigates, object: THR-0003 }
   - { subject: RUN-0003, type: mitigates, object: THR-0003 }
+  - { subject: PAT-0001, type: mitigates, object: THR-0004 }
+  - { subject: EAODS-CTRL-000184, type: mitigates, object: THR-0004 }
+  - { subject: PAT-0003, type: mitigates, object: THR-0004 }
+  - { subject: RUN-0003, type: mitigates, object: THR-0004 }
 
   # Evidence flows
   - { subject: PAT-0001, type: emits_evidence_to, object: PAT-0003 }
@@ -51,5 +55,6 @@ edges:
   - { subject: PAT-0001, type: governed_by, object: STD-0001 }
   - { subject: RUN-0001, type: governed_by, object: STD-0001 }
   - { subject: THR-0001, type: governed_by, object: STD-0001 }
+  - { subject: THR-0004, type: governed_by, object: STD-0001 }
   - { subject: STD-0001, type: governed_by, object: ADR-0002 }
   - { subject: STD-0002, type: governed_by, object: ADR-0002 }

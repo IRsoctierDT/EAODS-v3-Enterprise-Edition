@@ -38,14 +38,14 @@ A discovered internet-facing asset versus the governed enterprise asset inventor
 | Orphaned name or certificate — DNS records | **Designed, not validated.** Every public record has an owner and a Knowledge Graph-linked target; a name is removed and verified before the resource it points to is released; continuous reconciliation detects orphaned, dangling and drifted records and routes them to RUN-0003, with dangling records escalated to Enterprise Cyber Command | PAT-0005 (Proposed) · EAODS-CTRL-000185 (Proposed) · RUN-0003 — **Finding F-1 remains open** until validated |
 | Prioritization starvation | Linkage precedes prioritization: an asset that cannot be scored on criticality and business dependency enters the corrective workflow as a deviation instead of being scored by default | RUN-0003 · Volume 11 continuous compliance |
 | Silent discovery decay | Discovery emits evidence as a side effect of each run; expected-evidence baselines make a missing run, account or domain a deviation in its own right | PAT-0003 · RUN-0003 |
-| Third-party exposure | **Unmapped.** Supplier notifications are a registered intelligence source, but no control requires third-party internet-facing assets to be inventoried or linked to an enterprise identifier | **Finding F-2** — corrective workflow required |
+| Third-party exposure | **Designed, not validated.** Supplier agreements oblige declaration, change notification and offboarding support. Supplier-operated, enterprise-attributable assets enter the discovery set through authorized sources only, are linked to enterprise asset identifiers, accountable owners and business services, and are reconciled on a recorded cadence and on every notification. Enterprise names are retired before the supplier releases the resource. Discrepancies route to RUN-0003, and unclaimed or post-offboarding assets are escalated to Enterprise Cyber Command | EAODS-CTRL-000186 (Proposed) · RUN-0003 — **Finding F-2 remains open** until validated |
 
 ### Open findings
 
 Under the library method a threat with no mapped mitigation is a finding, not a footnote. This entry opens two:
 
 - **F-1 — DNS record lifecycle is ungoverned.** Volume 4 governs the certificate lifecycle; nothing equivalent existed for DNS records. **Status: Open — design registered, validation pending.** PAT-0005 (Proposed) defines record ownership and asset linkage, the lifecycle, retirement sequencing and verification, and dangling-record reconciliation, and is registered under STD-0001 with a `mitigates` edge under STD-0002. Registration records a designed mitigation only; scenario 3 (DNS) is not mitigated until PAT-0005 is implemented and validated with retained evidence. The control dependency that PAT-0005 recorded is addressed by registration, not by validation. [EAODS-CTRL-000185 DNS Record Lifecycle Integrity](../controls/EAODS-CTRL-000185-dns-record-lifecycle-integrity.md) (Proposed) supplies the `evidence_requirement` that RUN-0003 expects, and it defines validation criteria V1–V7, which retained evidence must satisfy before scenario 3 (DNS) can be reported mitigated.
-- **F-2 — Third-party exposure has no inventory obligation.** Resolution requires a control placing supplier-operated, enterprise-attributable assets into the discovery set and the Knowledge Graph.
+- **F-2 — Third-party exposure has no inventory obligation.** Resolution requires a control placing supplier-operated, enterprise-attributable assets into the discovery set and the Knowledge Graph. **Status: Open — control registered, validation pending.** [EAODS-CTRL-000186 Third-Party Exposure Inventory](../controls/EAODS-CTRL-000186-third-party-exposure-inventory.md) (Proposed) defines the attribution bases, the supplier obligations, authorization-bounded discovery, linkage and provenance, the reconciliation cadence, discrepancy escalation and offboarding order. It is registered under STD-0001 with a `mitigates` edge under STD-0002. Registration records a designed mitigation only; scenario 6 is not mitigated until the control is implemented and its validation criteria V1–V10 are met with retained evidence.
 
 Corrective workflows: [F-1 / issue #86](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition/issues/86) and [F-2 / issue #87](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition/issues/87). Enterprise Cyber Command is the accountable governance owner; implementation assignees and target dates await owner triage. Merge eligibility remains pending the library section 7 governance disposition.
 
@@ -66,17 +66,31 @@ Every field below must be completed by a named human authority before F-1 can cl
 | Validation evidence (retained, integrity-verified) | Pending — none exists yet; must satisfy EAODS-CTRL-000185 validation criteria V1–V7 |
 | F-1 closure decision (Enterprise Cyber Command) | Pending — finding Open / Unmitigated |
 
+#### F-2 closure record
+
+Every field below must be completed by a named human authority before F-2 can close. Automation does not fill, infer or default any of them.
+
+| Field | Value |
+|---|---|
+| Implementing control | EAODS-CTRL-000186 Third-Party Exposure Inventory (Proposed) |
+| Implementation assignee | Pending — Enterprise Cyber Command triage |
+| Target date | Pending — Enterprise Cyber Command triage |
+| EAODS-CTRL-000186 Architecture Review decision (Volume 11 control lifecycle) | Pending |
+| Validation evidence (retained, integrity-verified) | Pending — none exists yet; must satisfy EAODS-CTRL-000186 validation criteria V1–V10 |
+| F-2 closure decision (Enterprise Cyber Command) | Pending — finding Open / Unmitigated |
+
 ### Assumptions register
 
 | Form | Assumption | Consequence if it fails |
 |---|---|---|
 | Control | EAODS-CTRL-000184 is implemented and effective on every exposed service, including administrative interfaces | Scenario 2 reverts to unmitigated; the entry returns to review |
+| Control | EAODS-CTRL-000186 supplier obligations (declaration, change notification, offboarding support) are in force and honoured for every in-scope supplier | Scenario 6 falls back to enterprise-side discovery alone. That cannot see supplier assets carrying no enterprise name, address or certificate, so the entry returns to review |
 | Telemetry | Discovery output is complete, attributable, time-synchronized and schema validated, so a gap in coverage is visible as missing evidence | Scenario 5 becomes undetectable; a data-quality regression becomes a threat-model regression |
 | Governance | Risk acceptance for any residual exposure passes the mandatory human approval gate; no automation accepts it | An unmitigated exposure could be closed administratively rather than remediated |
 
 ## Residual risk
 
-An asset is exposed and unknown for the interval between its creation and the next discovery run that reaches it; discovery cadence bounds that window but cannot eliminate it, and the defective-automation and governance-bypassing actors operate entirely inside it. Scenarios 3 (DNS) and 6 remain unmitigated pending findings F-1 and F-2 and are reported as open rather than as accepted. Scenario 2 depends wholly on service identity verification being present on every exposed interface; where it is absent, discovery by an attacker is equivalent to access.
+An asset is exposed and unknown for the interval between its creation and the next discovery run that reaches it; discovery cadence bounds that window but cannot eliminate it, and the defective-automation and governance-bypassing actors operate entirely inside it. Scenarios 3 (DNS) and 6 remain unmitigated pending findings F-1 and F-2 and are reported as open rather than as accepted. Even once validated, scenario 6 stays bounded by authorization. Enterprise-side discovery may not scan supplier systems without authorization, so detecting a compromised supplier-operated asset depends on the supplier's incident notification unless an authorized assessment is in place. Scenario 2 depends wholly on service identity verification being present on every exposed interface; where it is absent, discovery by an attacker is equivalent to access.
 
 ## Assurance hooks
 

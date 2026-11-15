@@ -31,6 +31,7 @@ edges:
   - { subject: RUN-0002, type: applies_to, object: SVC-00387 }
   - { subject: RUN-0003, type: applies_to, object: EAODS-CTRL-000184 }
   - { subject: RUN-0003, type: applies_to, object: EAODS-CTRL-000185 }  # provisional until the control passes Architecture Review
+  - { subject: RUN-0003, type: applies_to, object: EAODS-CTRL-000186 }  # provisional until the control passes Architecture Review
 
   # Threat models are mitigated by patterns, controls, and runbooks
   - { subject: PAT-0001, type: mitigates, object: THR-0001 }
@@ -46,6 +47,7 @@ edges:
   - { subject: RUN-0003, type: mitigates, object: THR-0004 }
   - { subject: PAT-0005, type: mitigates, object: THR-0004 }  # design only; F-1 open until validated
   - { subject: EAODS-CTRL-000185, type: mitigates, object: THR-0004 }  # Proposed control; scenario 3 (DNS) unmitigated until V1-V7 met
+  - { subject: EAODS-CTRL-000186, type: mitigates, object: THR-0004 }  # Proposed control; scenario 6 unmitigated until V1-V10 met
 
   # Evidence flows
   - { subject: PAT-0001, type: emits_evidence_to, object: PAT-0003 }

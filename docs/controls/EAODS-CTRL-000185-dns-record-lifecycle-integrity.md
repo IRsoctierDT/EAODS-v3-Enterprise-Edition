@@ -29,7 +29,7 @@ maturity_target: Level4
 **Out of scope, and owned elsewhere:**
 
 - certificates issued for those names: Volume 4 certificate lifecycle (this control depends on step 5 revocation but does not govern it);
-- names that a supplier operates under the enterprise name: THR-0004 finding F-2;
+- assets that a supplier operates under the enterprise name: EAODS-CTRL-000186 (THR-0004 finding F-2). Its R4 supplies the registered asset that R1 requires for a supplier-operated target, and its R8 relies on R3 here at offboarding;
 - authentication of callers that reach a named service: EAODS-CTRL-000184.
 
 ## Control requirements
@@ -116,7 +116,7 @@ Relationships registered under STD-0002:
 
 ## Related objects
 
-- THR-0004 scenario 3 and finding F-1 · PAT-0005 · RUN-0003 · PAT-0003 · Volume 4 certificate lifecycle · EAODS-CTRL-000184 · STD-0001 · STD-0002
+- THR-0004 scenario 3 and finding F-1 · PAT-0005 · RUN-0003 · PAT-0003 · Volume 4 certificate lifecycle · EAODS-CTRL-000184 · EAODS-CTRL-000186 · STD-0001 · STD-0002
 
 ## Sources
 

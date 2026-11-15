@@ -10,6 +10,7 @@ Controls registered after migration are recorded in this register. Each entry ap
 |---|---|---|---|---|---|
 | EAODS-CTRL-000184 | Service Identity Verification | Identity | Preventive | Canonical | [Volume 11](../frameworks/EAODS-v17.3/volume-11-control-catalog.md#canonical-engineering-control) |
 | [EAODS-CTRL-000185](EAODS-CTRL-000185-dns-record-lifecycle-integrity.md) | DNS Record Lifecycle Integrity | Security engineering | Preventive, Detective | Proposed | This register |
+| [EAODS-CTRL-000186](EAODS-CTRL-000186-third-party-exposure-inventory.md) | Third-Party Exposure Inventory | Security engineering | Directive, Preventive, Detective | Proposed | This register |
 
 ## Entry structure
 

@@ -1,0 +1,8 @@
+# Direct dependencies of the dependency-audit toolchain used by
+# scripts/run_dependency_audit.sh and .github/workflows/dependency-audit.yml.
+# The installable lock file is requirements-audit.txt; regenerate it with:
+#   pip-compile --generate-hashes --strip-extras --output-file=requirements-audit.txt requirements-audit.in
+# Compile with Python 3.12 to match the CI interpreter. Keep this toolchain
+# separate from requirements-docs.txt so audit tooling never changes the
+# documentation build environment.
+pip-audit==2.10.1

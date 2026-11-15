@@ -40,6 +40,9 @@ jobs:
       - name: Validate internal links and navigation
         run: python scripts/validate_links.py
 
+      - name: Validate engineering control register (Volume 11 schema)
+        run: python scripts/validate_controls.py
+
       - name: Test DNS reconciliation tooling (PAT-0005)
         run: python -m unittest discover -s tools/dns_reconcile
 

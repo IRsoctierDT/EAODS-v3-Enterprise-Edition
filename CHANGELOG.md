@@ -12,6 +12,24 @@
 
 ### Added
 
+- EAODS-CTRL-000185 DNS Record Lifecycle Integrity (Proposed, Preventive and
+  Detective), the implementing control for THR-0004 finding F-1 (issue #86),
+  and a new Engineering Control Register at `docs/controls/`. The register
+  records post-migration controls in the Volume 11 schema without amending
+  migrated Volume 11. The control turns PAT-0005 into seven testable
+  requirements, an itemized `evidence_requirement` (which meets the RUN-0003
+  precondition PAT-0005 recorded as missing), and validation criteria V1–V7
+  that retained evidence must satisfy before scenario 3 (DNS) is reported
+  mitigated. Registered under STD-0001, with `implements`, `applies_to` and
+  `mitigates` edges under STD-0002. Reconciliation evidence now names the
+  control in `governing_objects`. A new validator, `scripts/validate_controls.py`,
+  runs in the `validate` job and `scripts/run_checks.sh`. It rejects register
+  entries that leave the Volume 11 schema or its allowlisted values, that
+  mismatch their filename or title, that collide with Volume 11 numbering,
+  or that are missing from the index or the graph. F-1 remains Open / Unmitigated: no
+  validation evidence exists, and the reconciliation interval, zone baseline,
+  observation period, assignee, target date and review decisions are all
+  pending human decision.
 - Read-only DNS reconciliation tool `tools/dns_reconcile/`, the reference
   implementation of PAT-0005 section 4 for THR-0004 finding F-1 (issue #86).
   It classifies orphaned, dangling, drifted and stale-verification records

@@ -2,11 +2,14 @@
 
 Reference implementation of the reconciliation described in
 [PAT-0005 DNS Record Lifecycle Governance](../../docs/patterns/PAT-0005-dns-record-lifecycle-governance.md),
-section 4. It is the tooling step toward closing THR-0004 finding F-1 (issue #86).
+section 4, and of requirement R4 of control
+[EAODS-CTRL-000185 DNS Record Lifecycle Integrity](../../docs/controls/EAODS-CTRL-000185-dns-record-lifecycle-integrity.md)
+(Proposed). It is the tooling step toward closing THR-0004 finding F-1 (issue #86).
 
 > **Status.** This tool can produce F-1 validation evidence. It does not close
 > F-1. Closure needs the tool to run against the enterprise's real zones, the
-> evidence to be retained, PAT-0005 to pass review, and a recorded Enterprise
+> evidence to be retained and to meet the EAODS-CTRL-000185 validation criteria
+> V1–V7, PAT-0005 and the control to pass review, and a recorded Enterprise
 > Cyber Command decision (see the F-1 closure record in THR-0004).
 
 ## What it does
@@ -103,7 +106,7 @@ Allowed types: `A AAAA CNAME ALIAS MX NS TXT SRV CAA`. Converting a DNS provider
 Each run emits one JSON record for Continuous Assurance (PAT-0003). It contains:
 
 - `evidence_id`, `event_type` (`dns_reconciliation_run`), `source_system`, `collection_method`, `generated_at` (UTC), `run_status`
-- `governing_objects` (`PAT-0005`, `THR-0004`) and `related_entities`, the `SVC-`/`KG-` IDs named in findings
+- `governing_objects` (`EAODS-CTRL-000185`, `PAT-0005`, `THR-0004`), so RUN-0003 step 1 can correlate each deviation to its control, and `related_entities`, the `SVC-`/`KG-` IDs named in findings
 - `inputs`: the role, **file basename only**, and SHA-256 of every input, so the evidence can be tied to the exact exports it judged without leaking local paths
 - `summary`, `findings` and `errors`
 - `integrity`: a SHA-256 digest over the canonical JSON of everything else, checked by `verify`

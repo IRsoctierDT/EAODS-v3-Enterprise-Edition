@@ -45,6 +45,8 @@ The runner executes the same gates as CI:
 - `scripts/validate_traceability.py` — identifier and knowledge-graph
   traceability against the STD-0001 and STD-0002 registries
 - `scripts/validate_links.py` — internal link and navigation resolution
+- `scripts/validate_controls.py` — Engineering Control Register entries
+  against the Volume 11 control schema
 - the prohibited secret-like file check
 
 ## Extending the validators

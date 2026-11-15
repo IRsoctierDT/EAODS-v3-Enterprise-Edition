@@ -73,6 +73,9 @@ nav:
       - Documentation Standards & Style Guide: standards/documentation-standards.md
       - Documentation Quality Assurance Framework: standards/documentation-qa-framework.md
       - Document Templates: standards/document-templates.md
+  - Controls:
+      - Control Register: controls/index.md
+      - EAODS-CTRL-000185 DNS Record Lifecycle Integrity: controls/EAODS-CTRL-000185-dns-record-lifecycle-integrity.md
   - Patterns:
       - Pattern Library: patterns/index.md
       - PAT-0001 Zero Trust Service Identity: patterns/PAT-0001-zero-trust-service-identity.md

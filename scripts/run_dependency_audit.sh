@@ -12,6 +12,11 @@
 # cannot be audited (--strict), on any requirement without a hash, or when the
 # advisory service cannot be reached.
 #
+# Run both services: they complement each other. OSV also carries GitHub
+# advisories that the PyPI feed can miss, but with --vulnerability-service osv
+# pip-audit checks only that hashes are present, not that they are valid. Only
+# the pypi run validates hashes against PyPI, so never drop it in favour of osv.
+#
 # Each lock file is a separate environment (they may pin the same package at
 # different versions), so each is audited on its own. Every lock file is
 # audited even after a failure, so one run reports all findings.

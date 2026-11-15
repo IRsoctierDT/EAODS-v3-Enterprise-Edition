@@ -3,7 +3,9 @@ name: Dependency Audit
 # Audits the hash-locked Python toolchains (requirements-docs.txt and
 # requirements-audit.txt) against published advisories with pip-audit, using
 # both the PyPI and OSV advisory databases. The weekly schedule catches newly
-# published advisories against an unchanged lock file.
+# published advisories against an unchanged lock file. Keep both matrix
+# entries: osv covers advisories the PyPI feed can miss, and only the pypi
+# run validates requirement hashes (with osv, pip-audit checks hash presence).
 #
 # This workflow is intentionally not a required status check. Making it one is
 # a branch-protection change and a human approval gate (AGENTS.md section 6).

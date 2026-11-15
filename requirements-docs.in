@@ -1,11 +1,18 @@
 # Direct dependencies of the documentation toolchain.
 # The installable lock file is requirements-docs.txt; regenerate it with:
-#   pip-compile --generate-hashes --output-file=requirements-docs.txt requirements-docs.in
+#   pip-compile --generate-hashes --strip-extras --output-file=requirements-docs.txt requirements-docs.in
+# Compile with Python 3.12 to match the CI interpreter.
 mkdocs-material==9.7.7
 mkdocs-git-revision-date-localized-plugin==1.6.0
 PyYAML==6.0.3
 
 # Security floors for transitive dependencies. Keep these until all upstream
 # constraints naturally resolve to versions at or above these patched releases.
+# GitPython 3.2.1: GHSA-83vg-56qc-22m7; 3.2.0: GHSA-23mf-xhv8-69c2,
+#   GHSA-f9j4-qggq-h239, GHSA-m64x-33q8-m5h7, GHSA-w8jc-g24h-crhw,
+#   GHSA-fx3j-rwgx-fr94, GHSA-gq48-pqfc-9p58.
 GitPython>=3.2.1
 urllib3>=2.8.0
+# certifi 2026.10.18: GHSA-6q48-6c7w-9gw2 (critical; removes the emSign roots
+#   whose intermediate CA keys were compromised).
+certifi>=2026.10.18

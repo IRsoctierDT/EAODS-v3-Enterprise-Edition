@@ -73,6 +73,22 @@
 
 ### Security
 
+- Dependabot alert triage (2026-11-15). Every advisory affecting the
+  pre-PR #90 documentation lock is cleared on `main` by the already-merged
+  PR #90. certifi 2026.10.18 clears GHSA-6q48-6c7w-9gw2, a critical advisory
+  for bundled emSign roots whose intermediate CA keys were compromised.
+  GitPython 3.2.1 clears GHSA-83vg-56qc-22m7, GHSA-23mf-xhv8-69c2,
+  GHSA-f9j4-qggq-h239, GHSA-m64x-33q8-m5h7, GHSA-w8jc-g24h-crhw,
+  GHSA-fx3j-rwgx-fr94 and GHSA-gq48-pqfc-9p58. `requirements-docs.in` gains
+  a `certifi>=2026.10.18` security floor and annotates each floor with its
+  advisories, and its regeneration command now matches the lock header. The
+  regenerated lock keeps every version and hash unchanged. No alert was
+  dismissed. The mapping from alerts to advisories was rebuilt from advisory
+  data and still needs confirming on the Dependabot page. The frozen
+  `history/original-sources/**/runtime/requirements.txt` manifests declare
+  `pytest>=8.0.0`, a range covered by GHSA-6w46-j5rx-g56g. They are never
+  installed and stay unmodified under the corpus rules. Any alert raised on
+  them needs a recorded human disposition.
 - OpenSSF Scorecard remediation: every GitHub Action across the five workflows
   is pinned to a full commit SHA, the deprecated CodeQL Action v3 is upgraded
   to v4, and `release.yml` scopes `contents: write` to the release job instead

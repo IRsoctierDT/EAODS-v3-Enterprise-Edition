@@ -7,5 +7,5 @@ PyYAML==6.0.3
 
 # Security floors for transitive dependencies. Keep these until all upstream
 # constraints naturally resolve to versions at or above these patched releases.
-GitPython>=3.1.62
+GitPython>=3.2.1
 urllib3>=2.8.0

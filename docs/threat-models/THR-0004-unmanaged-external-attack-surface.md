@@ -35,7 +35,7 @@ A discovered internet-facing asset versus the governed enterprise asset inventor
 | Unregistered exposure | Every service registers within the Enterprise Service Registry; discovery results are linked to enterprise asset identifiers in the Knowledge Graph; an exposed asset absent from the registry is an architecture deviation and opens a corrective engineering workflow | Volume 2 service registration · Volume 6 Knowledge Graph · Volume 11 continuous compliance · RUN-0003 |
 | Reachability treated as trust | No ambient network trust: every privileged call is verified — signature, expiry, revocation — and fails closed, so an exposed service yields reachability, not access | PAT-0001 · EAODS-CTRL-000184 |
 | Orphaned name or certificate — certificates | Certificate lifecycle governance covers issuance, validation, rotation, renewal, revocation and archival; certificate expiration is continuously monitored | Volume 4 certificate lifecycle |
-| Orphaned name or certificate — DNS records | **Designed, not validated.** Every public record has an owner and a Knowledge Graph-linked target; a name is removed and verified before the resource it points to is released; continuous reconciliation detects orphaned, dangling and drifted records and routes them to RUN-0003, with dangling records escalated to Enterprise Cyber Command | PAT-0005 (Proposed) · RUN-0003 — **Finding F-1 remains open** until validated |
+| Orphaned name or certificate — DNS records | **Designed, not validated.** Every public record has an owner and a Knowledge Graph-linked target; a name is removed and verified before the resource it points to is released; continuous reconciliation detects orphaned, dangling and drifted records and routes them to RUN-0003, with dangling records escalated to Enterprise Cyber Command | PAT-0005 (Proposed) · EAODS-CTRL-000185 (Proposed) · RUN-0003 — **Finding F-1 remains open** until validated |
 | Prioritization starvation | Linkage precedes prioritization: an asset that cannot be scored on criticality and business dependency enters the corrective workflow as a deviation instead of being scored by default | RUN-0003 · Volume 11 continuous compliance |
 | Silent discovery decay | Discovery emits evidence as a side effect of each run; expected-evidence baselines make a missing run, account or domain a deviation in its own right | PAT-0003 · RUN-0003 |
 | Third-party exposure | **Unmapped.** Supplier notifications are a registered intelligence source, but no control requires third-party internet-facing assets to be inventoried or linked to an enterprise identifier | **Finding F-2** — corrective workflow required |
@@ -44,7 +44,7 @@ A discovered internet-facing asset versus the governed enterprise asset inventor
 
 Under the library method a threat with no mapped mitigation is a finding, not a footnote. This entry opens two:
 
-- **F-1 — DNS record lifecycle is ungoverned.** Volume 4 governs the certificate lifecycle; nothing equivalent existed for DNS records. **Status: Open — design registered, validation pending.** PAT-0005 (Proposed) defines record ownership and asset linkage, the lifecycle, retirement sequencing and verification, and dangling-record reconciliation, and is registered under STD-0001 with a `mitigates` edge under STD-0002. Registration records a designed mitigation only; scenario 3 (DNS) is not mitigated until PAT-0005 is implemented and validated with retained evidence. PAT-0005 also records a dependency: no `EAODS-CTRL-` control with an `evidence_requirement` exists for DNS records, which RUN-0003 expects.
+- **F-1 — DNS record lifecycle is ungoverned.** Volume 4 governs the certificate lifecycle; nothing equivalent existed for DNS records. **Status: Open — design registered, validation pending.** PAT-0005 (Proposed) defines record ownership and asset linkage, the lifecycle, retirement sequencing and verification, and dangling-record reconciliation, and is registered under STD-0001 with a `mitigates` edge under STD-0002. Registration records a designed mitigation only; scenario 3 (DNS) is not mitigated until PAT-0005 is implemented and validated with retained evidence. The control dependency that PAT-0005 recorded is addressed by registration, not by validation. [EAODS-CTRL-000185 DNS Record Lifecycle Integrity](../controls/EAODS-CTRL-000185-dns-record-lifecycle-integrity.md) (Proposed) supplies the `evidence_requirement` that RUN-0003 expects, and it defines validation criteria V1–V7, which retained evidence must satisfy before scenario 3 (DNS) can be reported mitigated.
 - **F-2 — Third-party exposure has no inventory obligation.** Resolution requires a control placing supplier-operated, enterprise-attributable assets into the discovery set and the Knowledge Graph.
 
 Corrective workflows: [F-1 / issue #86](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition/issues/86) and [F-2 / issue #87](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition/issues/87). Enterprise Cyber Command is the accountable governance owner; implementation assignees and target dates await owner triage. Merge eligibility remains pending the library section 7 governance disposition.
@@ -58,10 +58,12 @@ Every field below must be completed by a named human authority before F-1 can cl
 | Field | Value |
 |---|---|
 | Implementing design | PAT-0005 DNS Record Lifecycle Governance (Proposed) |
+| Implementing control | EAODS-CTRL-000185 DNS Record Lifecycle Integrity (Proposed) |
 | Implementation assignee | Pending — Enterprise Cyber Command triage |
 | Target date | Pending — Enterprise Cyber Command triage |
 | PAT-0005 review decision (Enterprise Architecture Review Board) | Pending |
-| Validation evidence (retained, integrity-verified) | Pending — none exists yet |
+| EAODS-CTRL-000185 Architecture Review decision (Volume 11 control lifecycle) | Pending |
+| Validation evidence (retained, integrity-verified) | Pending — none exists yet; must satisfy EAODS-CTRL-000185 validation criteria V1–V7 |
 | F-1 closure decision (Enterprise Cyber Command) | Pending — finding Open / Unmitigated |
 
 ### Assumptions register

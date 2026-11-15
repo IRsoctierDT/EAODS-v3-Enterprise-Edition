@@ -29,7 +29,7 @@ The registries are the source of truth. Prose in any volume that conflicts with 
 
 | Prefix | Object type | Defined in | Owner |
 |---|---|---|---|
-| `EAODS-CTRL` | Engineering control | Volume 11 | Engineering Governance |
+| `EAODS-CTRL` | Engineering control | Volume 11; post-migration entries in `docs/controls/` | Engineering Governance |
 | `SVC` | Platform service | Volume 10 | Enterprise Platform Operations Center |
 | `RES` | Resilience service record | Volume 9 | Platform Engineering |
 | `ADR` | Architecture decision record | `architecture/adr/` | Enterprise Architecture Review Board |

@@ -46,7 +46,7 @@
 ## THR-0004 governance and remediation
 
 - [ ] Record Enterprise Cyber Command review and Security Architecture Review Board / Program Owner disposition for Proposed THR-0004 and its coverage baseline (PR #85).
-- [ ] Resolve F-1 DNS lifecycle through a registered control or pattern and validation evidence ([issue #86](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition/issues/86)). Design registered as PAT-0005 (Proposed); read-only reconciliation tooling added at `tools/dns_reconcile/`. Review, operational deployment against enterprise zones, retained validation evidence and closure decision outstanding.
+- [ ] Resolve F-1 DNS lifecycle through a registered control or pattern and validation evidence ([issue #86](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition/issues/86)). Design registered as PAT-0005 (Proposed); read-only reconciliation tooling added at `tools/dns_reconcile/`; implementing control registered as EAODS-CTRL-000185 DNS Record Lifecycle Integrity (Proposed), with its evidence requirement and validation criteria V1–V7. Control and pattern review, operational deployment against enterprise zones, retained validation evidence and closure decision outstanding.
 - [ ] Resolve F-2 third-party exposure inventory through a registered control or pattern and validation evidence ([issue #87](https://github.com/IRsoctierDT/EAODS-v3-Enterprise-Edition/issues/87)).
 
 Implementation assignees and target dates remain pending Enterprise Cyber Command triage. These items are open; documentation validation does not close them.

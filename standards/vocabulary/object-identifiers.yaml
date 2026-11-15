@@ -6,14 +6,14 @@
 #   - Identifiers are never reused or renumbered once published.
 #   - Width is fixed per prefix; new prefixes use 6 digits.
 
-registry_version: "1.1.0"
+registry_version: "1.2.0"
 identifier_pattern: "^[A-Z][A-Z0-9-]*-[0-9]{4,6}$"
 
 prefixes:
   - prefix: EAODS-CTRL
     object_type: Engineering control
     digits: 6
-    defined_in: "EAODS v17.3 Volume 11 — Reference Control Catalog"
+    defined_in: "EAODS v17.3 Volume 11 — Reference Control Catalog; post-migration entries in docs/controls/"
     example: EAODS-CTRL-000184
     owner: Engineering Governance
 

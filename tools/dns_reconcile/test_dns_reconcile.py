@@ -239,6 +239,16 @@ class EvidenceTests(Harness):
         tampered["summary"]["records_evaluated"] = 0
         self.assertEqual(dr.main(["verify", str(self.write("tampered.json", tampered))]), dr.EXIT_INTEGRITY)
 
+    def test_complete_and_failed_runs_name_governing_control(self) -> None:
+        # RUN-0003 step 1 needs the EAODS-CTRL- control on every record, failed runs included.
+        _, complete = self.run_tool()
+        self.zone["records"][0]["ttl"] = 300
+        code, failed = self.run_tool()
+        self.assertEqual(code, dr.EXIT_FAILED)
+        for evidence in (complete, failed):
+            self.assertEqual(evidence["governing_objects"], ["EAODS-CTRL-000185", "PAT-0005", "THR-0004"])
+            self.assertTrue(dr.verify_evidence(evidence))
+
     def test_shipped_examples_exercise_every_class(self) -> None:
         code, evidence = dr.run([EXAMPLES / "zone-example.com.json"], EXAMPLES / "ownership.json",
                                 EXAMPLES / "assets.json", 24, now=NOW)

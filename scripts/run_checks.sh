@@ -11,6 +11,7 @@ MKDOCS="${MKDOCS:-.venv/bin/mkdocs}"
 "$PYTHON" scripts/validate_front_matter.py
 "$PYTHON" scripts/validate_traceability.py
 "$PYTHON" scripts/validate_links.py
+"$PYTHON" scripts/validate_controls.py
 "$PYTHON" -m unittest discover -s tools/dns_reconcile
 
 # .venv and site are local-only (absent in CI checkouts) and legitimately

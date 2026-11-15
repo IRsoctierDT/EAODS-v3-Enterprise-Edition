@@ -98,20 +98,20 @@ flowchart TD
 - The window in which an enterprise name points to an uncontrolled resource is closed for planned retirements by ordering, and bounded for unplanned ones by the reconciliation interval.
 - Retirement becomes slower and stricter: a resource cannot be released while any linked record fails verification.
 - The pattern depends on complete zone visibility. A zone the reconciliation cannot read is a blind spot; under PAT-0003 its missing run-completion evidence must surface as a deviation, never as a clean result.
-- RUN-0003's precondition that the affected control carries a defined `evidence_requirement` is not yet met for DNS records, because no `EAODS-CTRL-` control is registered for this pattern. Until one is, RUN-0003 handles DNS deviations as architecture deviations against this pattern, and the gap is carried as a validation dependency in THR-0004.
+- RUN-0003's precondition that the affected control carries a defined `evidence_requirement` is addressed by EAODS-CTRL-000185 DNS Record Lifecycle Integrity (Proposed), which this pattern implements. RUN-0003 correlates DNS deviations to that control provisionally until the control passes Architecture Review.
 
 ## Validation status
 
 This pattern is a design. It has not been implemented or validated, and it does not by itself mitigate THR-0004 scenario 3.
 
-A read-only reference implementation of the section 4 reconciliation is in the repository at `tools/dns_reconcile/`. It classifies orphaned, dangling, drifted and stale-verification records, fails closed on invalid input, and emits one integrity-hashed evidence record per run for PAT-0003. The tool can produce validation evidence; it has not yet been run against enterprise zones, so no validation evidence exists. Finding F-1 stays open until the closure criteria recorded in THR-0004 are met, including validation with retained evidence and a recorded review decision.
+A read-only reference implementation of the section 4 reconciliation is in the repository at `tools/dns_reconcile/`. It classifies orphaned, dangling, drifted and stale-verification records, fails closed on invalid input, and emits one integrity-hashed evidence record per run for PAT-0003. The tool can produce validation evidence; it has not yet been run against enterprise zones, so no validation evidence exists. The evidence that validation must produce is defined by the validation criteria of EAODS-CTRL-000185. Finding F-1 stays open until the closure criteria recorded in THR-0004 are met, including validation with retained evidence and a recorded review decision.
 
 ## Governing controls
 
 - Volume 4 certificate lifecycle (lifecycle model and step 5 revocation)
 - Volume 11 continuous compliance and architecture exception governance
-- No `EAODS-CTRL-` control is registered for DNS record lifecycle yet (see Consequences)
+- [EAODS-CTRL-000185](../controls/EAODS-CTRL-000185-dns-record-lifecycle-integrity.md) — DNS Record Lifecycle Integrity (Preventive, Detective; Proposed), implemented by this pattern
 
 ## Related objects
 
-- THR-0004 scenario 3 and finding F-1 · RUN-0003 deviation response · PAT-0003 evidence pipeline · STD-0001 · STD-0002
+- THR-0004 scenario 3 and finding F-1 · EAODS-CTRL-000185 · RUN-0003 deviation response · PAT-0003 evidence pipeline · STD-0001 · STD-0002

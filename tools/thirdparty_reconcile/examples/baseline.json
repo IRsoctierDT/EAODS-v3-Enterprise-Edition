@@ -1,0 +1,9 @@
+{
+  "enterprise_domains": ["example.com"],
+  "enterprise_networks": ["192.0.2.0/24", "2001:db8::/32"],
+  "suppliers": [
+    {"supplier": "KG-000950", "name": "Example Status Pages", "relationship_state": "active", "reconciliation_interval_hours": 168},
+    {"supplier": "KG-000951", "name": "Example Legacy Hosting", "relationship_state": "ended", "reconciliation_interval_hours": 168},
+    {"supplier": "KG-000952", "name": "Example Support Desk", "relationship_state": "active", "reconciliation_interval_hours": 24}
+  ]
+}

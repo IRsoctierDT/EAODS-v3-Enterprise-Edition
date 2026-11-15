@@ -1,0 +1,13 @@
+{
+  "declarations": [
+    {"supplier": "KG-000950", "declared_at": "2026-11-14T09:00:00Z", "assets": [
+      {"kind": "hostname", "value": "status.example.com", "basis": "name"},
+      {"kind": "hostname", "value": "cdn.example.com", "basis": "name"},
+      {"kind": "address", "value": "192.0.2.40", "basis": "address"},
+      {"kind": "address", "value": "2001:db8::25", "basis": "address"}
+    ]},
+    {"supplier": "KG-000952", "declared_at": "2026-11-10T09:00:00Z", "assets": [
+      {"kind": "hostname", "value": "help.example-support.net", "basis": "service"}
+    ]}
+  ]
+}

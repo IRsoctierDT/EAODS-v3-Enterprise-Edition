@@ -47,6 +47,8 @@ The runner executes the same gates as CI:
 - `scripts/validate_links.py` — internal link and navigation resolution
 - `scripts/validate_controls.py` — Engineering Control Register entries
   against the Volume 11 control schema
+- the unit tests of the reconciliation tools under `tools/dns_reconcile/` and
+  `tools/thirdparty_reconcile/`
 - the prohibited secret-like file check
 
 ## Extending the validators

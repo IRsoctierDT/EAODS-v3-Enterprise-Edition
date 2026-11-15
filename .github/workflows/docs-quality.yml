@@ -46,6 +46,9 @@ jobs:
       - name: Test DNS reconciliation tooling (PAT-0005)
         run: python -m unittest discover -s tools/dns_reconcile
 
+      - name: Test third-party reconciliation tooling (EAODS-CTRL-000186)
+        run: python -m unittest discover -s tools/thirdparty_reconcile
+
       - name: Detect prohibited secret-like files
         shell: bash
         run: |

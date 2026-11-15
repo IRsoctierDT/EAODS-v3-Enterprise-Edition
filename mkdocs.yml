@@ -76,6 +76,7 @@ nav:
   - Controls:
       - Control Register: controls/index.md
       - EAODS-CTRL-000185 DNS Record Lifecycle Integrity: controls/EAODS-CTRL-000185-dns-record-lifecycle-integrity.md
+      - EAODS-CTRL-000186 Third-Party Exposure Inventory: controls/EAODS-CTRL-000186-third-party-exposure-inventory.md
   - Patterns:
       - Pattern Library: patterns/index.md
       - PAT-0001 Zero Trust Service Identity: patterns/PAT-0001-zero-trust-service-identity.md

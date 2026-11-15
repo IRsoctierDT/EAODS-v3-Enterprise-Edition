@@ -12,6 +12,28 @@
 
 ### Added
 
+- EAODS-CTRL-000186 Third-Party Exposure Inventory (Proposed; Directive,
+  Preventive and Detective), the implementing control for THR-0004 finding
+  F-2 (issue #87). It defines four attribution bases (name, address,
+  certificate, service) and ten testable requirements: contractual
+  declaration, change-notification and offboarding obligations; suppliers
+  as discovery coverage units; discovery bounded by EAODS v4.18
+  authorization, so supplier systems are never scanned without the
+  supplier's documented authorization and a separately approved assessment;
+  Knowledge Graph linkage with Volume 6 provenance; reconciliation on a
+  recorded per-supplier interval and on every notification; five
+  discrepancy classes routed to RUN-0003 with escalation to Enterprise Cyber
+  Command; offboarding that retires enterprise names under
+  EAODS-CTRL-000185 before supplier resources are released; and objective
+  evidence over supplier self-attestation. Validation criteria V1–V10 must
+  be met before scenario 6 is reported mitigated. Registered with
+  `applies_to` and `mitigates` edges. THR-0004 gains an F-2 closure record
+  with every field pending, a control assumption and a residual-risk note
+  on the authorization bound. The threat-model library's stale "PR #85
+  remains Draft" statement is corrected. F-2 remains Open / Unmitigated: no
+  implementation or validation evidence exists, and the scope baseline,
+  intervals, notification windows, assignee, target date and review
+  decision are pending human decision.
 - EAODS-CTRL-000185 DNS Record Lifecycle Integrity (Proposed, Preventive and
   Detective), the implementing control for THR-0004 finding F-1 (issue #86),
   and a new Engineering Control Register at `docs/controls/`. The register

@@ -69,13 +69,13 @@ Each requirement is testable. The criteria column refers to the acceptance crite
 
 | Class | Condition | Handling |
 |---|---|---|
-| Undeclared | Discovery finds an enterprise-attributable asset that no supplier has declared and the Knowledge Graph does not hold | RUN-0003 deviation. If no supplier confirms operating it, it is a potential security event and is escalated to Enterprise Cyber Command immediately (RUN-0003 step 3). An asset under an enterprise name that nobody claims may be hostile |
+| Undeclared | Discovery finds an enterprise-attributable asset that no active supplier has declared and that the Knowledge Graph does not register as enterprise-operated. This includes an asset registered to a supplier but missing from that supplier's declaration | RUN-0003 deviation. If the Knowledge Graph does not hold it at all and no supplier confirms operating it, it is a potential security event and is escalated to Enterprise Cyber Command immediately (RUN-0003 step 3). An asset under an enterprise name that nobody claims may be hostile |
 | Unlinked | A declared asset lacks an accountable owner or a business-service link | RUN-0003 architecture deviation |
-| Uncorroborated | A declared asset is not observed by enterprise-side discovery | RUN-0003 deviation. It may also indicate a coverage gap under R10 |
+| Uncorroborated | A declared asset, or an active asset registered to a supplier, is not observed by enterprise-side discovery | RUN-0003 deviation. It may also indicate a coverage gap under R10 |
 | Post-offboarding | An asset is still enterprise-attributable after its supplier relationship ended or its scope was withdrawn | Trust-boundary exposure: RUN-0003 with immediate Enterprise Cyber Command escalation |
 | Stale | A declaration or reconciliation is older than the supplier's recorded interval | Expected-evidence deviation under PAT-0003 |
 
-Severity is classified under RUN-0003 step 2. Unresolved high-risk findings are reported against the EAODS v4.24 key risk indicator *High-Risk Third-Party Findings*, which triggers governance review when any such finding is unresolved.
+R10 coverage deviations (no declaration from an active supplier, or discovery that skipped or failed for a supplier) are reported alongside these classes as expected-evidence deviations under PAT-0003. Severity is classified under RUN-0003 step 2. Unresolved high-risk findings are reported against the EAODS v4.24 key risk indicator *High-Risk Third-Party Findings*, which triggers governance review when any such finding is unresolved.
 
 ## Evidence requirement
 
@@ -123,7 +123,7 @@ The stages are those of the Volume 11 control lifecycle.
 |---|---|
 | Control Definition | This entry — Proposed |
 | Architecture Review | Pending |
-| Implementation | Pending. No supplier inventory intake, reconciliation tooling or implementing pattern exists |
+| Implementation | Pending. A read-only reference implementation of R6, R7 and R10 exists at `tools/thirdparty_reconcile/`. Supplier declaration intake, discovery exports, the run schedule and evidence storage are not deployed, and no implementing pattern exists |
 | Validation | Pending. No validation evidence exists |
 | Continuous Compliance | Not started |
 | Recertification | Not applicable until the control is approved |
@@ -133,7 +133,7 @@ The implementation assignee, target date, review decision and closure evidence f
 **Open design questions for Architecture Review:**
 
 - **Supplier identifier.** No supplier identifier prefix is registered under STD-0001, and this entry does not create one; suppliers are identified as Knowledge Graph entities. Whether suppliers need a dedicated prefix is a decision for Engineering Governance.
-- **Implementation design.** Review decides whether the control needs an implementing pattern, as PAT-0005 is for EAODS-CTRL-000185, or reconciliation tooling, as `tools/dns_reconcile/` is.
+- **Implementation design.** Reconciliation tooling now exists at `tools/thirdparty_reconcile/`. Review decides whether the control also needs an implementing pattern, as PAT-0005 is for EAODS-CTRL-000185.
 
 ## Traceability
 
@@ -178,3 +178,4 @@ Paths beginning `history/…` expand to `history/original-sources/EAODS_AI_Opera
 | `docs/threat-models/THR-0004-unmanaged-external-attack-surface.md` | Scenario 6 and finding F-2; attacker enumeration of enterprise-attributable names, addresses and certificates; linkage before prioritization; discovery coverage over every supplier |
 | `docs/runbooks/RUN-0003-compliance-deviation-response.md` | Control and `evidence_requirement` preconditions; severity classification; trust-boundary escalation; deviation evidence set |
 | `docs/controls/EAODS-CTRL-000185-dns-record-lifecycle-integrity.md` | Retirement ordering (R3) relied on at offboarding; R1 linkage requirement this control satisfies for supplier targets |
+| `tools/thirdparty_reconcile/README.md` | Reference implementation of R6, R7 and R10; input contract; evidence record content; integrity digest is not a signature |

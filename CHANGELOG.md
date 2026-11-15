@@ -12,6 +12,25 @@
 
 ### Added
 
+- Read-only third-party reconciliation tool `tools/thirdparty_reconcile/`,
+  the reference implementation of EAODS-CTRL-000186 R6, R7 and R10 for
+  THR-0004 finding F-2 (issue #87). For each supplier on the scope baseline
+  it compares the supplier's inventory declaration, enterprise-side discovery
+  and Knowledge Graph records. It reports five discrepancy classes and R10
+  coverage gaps, and flags unclaimed and post-offboarding assets for
+  immediate Enterprise Cyber Command escalation. It never contacts supplier
+  systems. An observation from an active assessment without a v4.18
+  authorization reference fails the run, and only enterprise-side sources can
+  corroborate, so supplier data never corroborates itself. Name and address
+  attribution is checked against the baseline's enterprise domains and
+  networks, and every run emits one SHA-256 integrity-sealed evidence record
+  in the `tools/dns_reconcile` format. Standard library only; 38 unit tests
+  run in the `validate` CI check and `scripts/run_checks.sh`. Building it
+  exposed two gaps in the Proposed control's class definitions, now amended
+  to widen detection: an asset registered to a supplier but missing from that
+  supplier's declaration is now Undeclared, and a registered asset that is
+  neither declared nor observed is now Uncorroborated. F-2 remains Open /
+  Unmitigated: no evidence from real declarations or discovery exists yet.
 - EAODS-CTRL-000186 Third-Party Exposure Inventory (Proposed; Directive,
   Preventive and Detective), the implementing control for THR-0004 finding
   F-2 (issue #87). It defines four attribution bases (name, address,

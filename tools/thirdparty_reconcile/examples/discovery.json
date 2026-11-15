@@ -1,0 +1,18 @@
+{
+  "exported_at": "2026-11-15T10:00:00Z",
+  "coverage": [
+    {"supplier": "KG-000950", "status": "complete", "completed_at": "2026-11-15T09:00:00Z"},
+    {"supplier": "KG-000952", "status": "complete", "completed_at": "2026-11-15T08:00:00Z"}
+  ],
+  "observations": [
+    {"kind": "hostname", "value": "status.example.com", "basis": "name", "source": "enterprise_dns_zone", "observed_at": "2026-11-15T09:00:00Z", "authorization_ref": null},
+    {"kind": "address", "value": "192.0.2.40", "basis": "address", "source": "enterprise_address_registry", "observed_at": "2026-11-15T09:00:00Z", "authorization_ref": null},
+    {"kind": "address", "value": "2001:db8::25", "basis": "address", "source": "authorized_assessment", "observed_at": "2026-11-15T09:00:00Z", "authorization_ref": "assessment-authorization-example-1"},
+    {"kind": "hostname", "value": "help.example-support.net", "basis": "service", "source": "enterprise_service_registry", "observed_at": "2026-11-15T08:00:00Z", "authorization_ref": null},
+    {"kind": "hostname", "value": "legacy.example.com", "basis": "name", "source": "enterprise_dns_zone", "observed_at": "2026-11-15T09:00:00Z", "authorization_ref": null},
+    {"kind": "hostname", "value": "old-status.example.com", "basis": "name", "source": "enterprise_dns_zone", "observed_at": "2026-11-15T09:00:00Z", "authorization_ref": null},
+    {"kind": "hostname", "value": "portal.example.com", "basis": "name", "source": "enterprise_dns_zone", "observed_at": "2026-11-15T09:00:00Z", "authorization_ref": null},
+    {"kind": "hostname", "value": "unknown.example.com", "basis": "name", "source": "enterprise_dns_zone", "observed_at": "2026-11-15T09:00:00Z", "authorization_ref": null},
+    {"kind": "certificate", "value": "3f9a0c5e7b1d2f4a6c8e0b2d4f6a8c0e1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a", "basis": "certificate", "source": "enterprise_certificate_inventory", "observed_at": "2026-11-15T09:00:00Z", "authorization_ref": null}
+  ]
+}

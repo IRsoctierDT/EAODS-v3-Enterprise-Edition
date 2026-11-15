@@ -13,6 +13,7 @@ MKDOCS="${MKDOCS:-.venv/bin/mkdocs}"
 "$PYTHON" scripts/validate_links.py
 "$PYTHON" scripts/validate_controls.py
 "$PYTHON" -m unittest discover -s tools/dns_reconcile
+"$PYTHON" -m unittest discover -s tools/thirdparty_reconcile
 
 # .venv and site are local-only (absent in CI checkouts) and legitimately
 # contain vendored .pem CA bundles.

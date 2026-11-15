@@ -1,0 +1,193 @@
+{
+  "assets": [
+    {
+      "id": "KG-000960",
+      "kind": "hostname",
+      "value": "status.example.com",
+      "basis": "name",
+      "operator": "supplier",
+      "supplier": "KG-000950",
+      "accountable_owner": "Platform Engineering",
+      "service": "SVC-00387",
+      "state": "active",
+      "provenance": {
+        "originating_source": "supplier_declaration",
+        "ingested_at": "2026-11-14T10:00:00Z",
+        "validation_status": "corroborated",
+        "transformation_history": [
+          "normalized locator"
+        ],
+        "approving_authority": "Platform Engineering",
+        "trust_score": 0.9
+      }
+    },
+    {
+      "id": "KG-000961",
+      "kind": "address",
+      "value": "192.0.2.40",
+      "basis": "address",
+      "operator": "supplier",
+      "supplier": "KG-000950",
+      "accountable_owner": "Platform Engineering",
+      "service": null,
+      "state": "active",
+      "provenance": {
+        "originating_source": "supplier_declaration",
+        "ingested_at": "2026-11-14T10:00:00Z",
+        "validation_status": "corroborated",
+        "transformation_history": [
+          "normalized locator"
+        ],
+        "approving_authority": "Platform Engineering",
+        "trust_score": 0.9
+      }
+    },
+    {
+      "id": "KG-000962",
+      "kind": "hostname",
+      "value": "help.example-support.net",
+      "basis": "service",
+      "operator": "supplier",
+      "supplier": "KG-000952",
+      "accountable_owner": "Customer Operations",
+      "service": "SVC-00412",
+      "state": "active",
+      "provenance": {
+        "originating_source": "supplier_declaration",
+        "ingested_at": "2026-11-14T10:00:00Z",
+        "validation_status": "corroborated",
+        "transformation_history": [
+          "normalized locator"
+        ],
+        "approving_authority": "Platform Engineering",
+        "trust_score": 0.9
+      }
+    },
+    {
+      "id": "KG-000963",
+      "kind": "hostname",
+      "value": "legacy.example.com",
+      "basis": "name",
+      "operator": "supplier",
+      "supplier": "KG-000951",
+      "accountable_owner": "Platform Engineering",
+      "service": "SVC-00387",
+      "state": "active",
+      "provenance": {
+        "originating_source": "supplier_declaration",
+        "ingested_at": "2026-11-14T10:00:00Z",
+        "validation_status": "corroborated",
+        "transformation_history": [
+          "normalized locator"
+        ],
+        "approving_authority": "Platform Engineering",
+        "trust_score": 0.9
+      }
+    },
+    {
+      "id": "KG-000964",
+      "kind": "hostname",
+      "value": "portal.example.com",
+      "basis": "name",
+      "operator": "supplier",
+      "supplier": "KG-000950",
+      "accountable_owner": "Platform Engineering",
+      "service": "SVC-00387",
+      "state": "active",
+      "provenance": {
+        "originating_source": "supplier_declaration",
+        "ingested_at": "2026-11-14T10:00:00Z",
+        "validation_status": "corroborated",
+        "transformation_history": [
+          "normalized locator"
+        ],
+        "approving_authority": "Platform Engineering",
+        "trust_score": 0.9
+      }
+    },
+    {
+      "id": "KG-000965",
+      "kind": "certificate",
+      "value": "3f9a0c5e7b1d2f4a6c8e0b2d4f6a8c0e1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a",
+      "basis": "certificate",
+      "operator": "enterprise",
+      "supplier": null,
+      "accountable_owner": "Platform Engineering",
+      "service": "SVC-00387",
+      "state": "active",
+      "provenance": {
+        "originating_source": "supplier_declaration",
+        "ingested_at": "2026-11-14T10:00:00Z",
+        "validation_status": "corroborated",
+        "transformation_history": [
+          "normalized locator"
+        ],
+        "approving_authority": "Platform Engineering",
+        "trust_score": 0.9
+      }
+    },
+    {
+      "id": "KG-000966",
+      "kind": "address",
+      "value": "2001:db8::25",
+      "basis": "address",
+      "operator": "supplier",
+      "supplier": "KG-000950",
+      "accountable_owner": "Platform Engineering",
+      "service": "SVC-00387",
+      "state": "active",
+      "provenance": {
+        "originating_source": "supplier_declaration",
+        "ingested_at": "2026-11-14T10:00:00Z",
+        "validation_status": "corroborated",
+        "transformation_history": [
+          "normalized locator"
+        ],
+        "approving_authority": "Platform Engineering",
+        "trust_score": 0.9
+      }
+    },
+    {
+      "id": "KG-000967",
+      "kind": "hostname",
+      "value": "old-status.example.com",
+      "basis": "name",
+      "operator": "supplier",
+      "supplier": "KG-000950",
+      "accountable_owner": null,
+      "service": null,
+      "state": "retired",
+      "provenance": {
+        "originating_source": "supplier_declaration",
+        "ingested_at": "2026-11-14T10:00:00Z",
+        "validation_status": "retired",
+        "transformation_history": [
+          "normalized locator"
+        ],
+        "approving_authority": "Platform Engineering",
+        "trust_score": 0.5
+      }
+    },
+    {
+      "id": "KG-000968",
+      "kind": "hostname",
+      "value": "billing.example.com",
+      "basis": "name",
+      "operator": "supplier",
+      "supplier": "KG-000950",
+      "accountable_owner": "Platform Engineering",
+      "service": "SVC-00387",
+      "state": "active",
+      "provenance": {
+        "originating_source": "supplier_declaration",
+        "ingested_at": "2026-11-14T10:00:00Z",
+        "validation_status": "unverified",
+        "transformation_history": [
+          "normalized locator"
+        ],
+        "approving_authority": "Platform Engineering",
+        "trust_score": 0.4
+      }
+    }
+  ]
+}

@@ -4,6 +4,14 @@
 
 ### Changed
 
+- Portal navigation now lists the three history registration pages that
+  PRs #44, #46 and #47 added without nav entries:
+  `14_V173_VOLUME_TRANSMISSIONS_REGISTRATION.md`,
+  `15_LONGGAP_AND_ORIGINAL_REPO_REGISTRATION.md` and
+  `16_COMPLETE_CORPUS_RECOVERY_REGISTRATION.md`. Until now they were
+  reachable only by direct URL. They follow page 13, matching how pages 10–13
+  were added. The page-13 nav label now reads v4.17.1–v8.7, matching the
+  title the page has carried since PR #46. Corpus page content is unchanged.
 - PR #85 separates Proposed THR-0004 coverage from approved coverage, reconciles
   identifier assignment at authoring, and exposes status in the library register.
   The unmapped-mitigation gate remains unresolved pending a recorded human

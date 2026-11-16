@@ -1,0 +1,71 @@
+name: Dependency Audit
+
+# Audits the hash-locked Python toolchains (requirements-docs.txt and
+# requirements-audit.txt) against published advisories with pip-audit, using
+# both the PyPI and OSV advisory databases. The weekly schedule catches newly
+# published advisories against an unchanged lock file. Keep both matrix
+# entries: osv covers advisories the PyPI feed can miss, and only the pypi
+# run validates requirement hashes (with osv, pip-audit checks hash presence).
+#
+# This workflow is intentionally not a required status check. Making it one is
+# a branch-protection change and a human approval gate (AGENTS.md section 6).
+
+on:
+  pull_request:
+    paths:
+      - requirements-docs.in
+      - requirements-docs.txt
+      - requirements-audit.in
+      - requirements-audit.txt
+      - scripts/run_dependency_audit.sh
+      - .github/workflows/dependency-audit.yml
+  push:
+    branches:
+      - main
+    paths:
+      - requirements-docs.in
+      - requirements-docs.txt
+      - requirements-audit.in
+      - requirements-audit.txt
+      - scripts/run_dependency_audit.sh
+      - .github/workflows/dependency-audit.yml
+  schedule:
+    - cron: "41 3 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: audit (${{ matrix.service }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          - pypi
+          - osv
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Install pip-audit (hash-locked)
+        run: python -m pip install --require-hashes -r requirements-audit.txt
+
+      - name: Audit hash-locked toolchains
+        env:
+          AUDIT_SERVICE: ${{ matrix.service }}
+        run: bash scripts/run_dependency_audit.sh "$AUDIT_SERVICE"

@@ -2,7 +2,7 @@
 # The installable lock file is requirements-docs.txt; regenerate it with:
 #   pip-compile --generate-hashes --strip-extras --output-file=requirements-docs.txt requirements-docs.in
 # Compile with Python 3.12 to match the CI interpreter.
-mkdocs-material==9.7.7
+mkdocs-material==9.8.2
 mkdocs-git-revision-date-localized-plugin==1.6.0
 PyYAML==6.0.3
 

@@ -3,7 +3,7 @@
 #   pip-compile --generate-hashes --strip-extras --output-file=requirements-docs.txt requirements-docs.in
 # Compile with Python 3.12 to match the CI interpreter.
 mkdocs-material==9.7.7
-mkdocs-git-revision-date-localized-plugin==1.6.0
+mkdocs-git-revision-date-localized-plugin==1.7.2
 PyYAML==6.0.3
 
 # Security floors for transitive dependencies. Keep these until all upstream

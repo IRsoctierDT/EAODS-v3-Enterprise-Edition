@@ -51,32 +51,6 @@ The runner executes the same gates as CI:
   `tools/thirdparty_reconcile/`
 - the prohibited secret-like file check
 
-## Dependency audit
-
-A separate `Dependency Audit` workflow audits the hash-locked Python
-toolchains (`requirements-docs.txt` and `requirements-audit.txt`) with
-`pip-audit` against both the PyPI and OSV advisory databases. It runs when
-those files change and weekly, and it fails on any known vulnerability, on any
-dependency it cannot audit, and when an advisory service is unreachable. It is
-not a required status check. Making it one changes branch protection and needs
-human approval (AGENTS.md section 6).
-
-Run it locally with Python 3.12 in its own virtual environment. Never install
-it into the `.venv` used for the documentation build, because the two lock
-files pin some shared packages at different versions:
-
-```bash
-python3.12 -m venv .venv-audit
-.venv-audit/bin/pip install --require-hashes -r requirements-audit.txt
-PIP_AUDIT=.venv-audit/bin/pip-audit ./scripts/run_dependency_audit.sh pypi
-PIP_AUDIT=.venv-audit/bin/pip-audit ./scripts/run_dependency_audit.sh osv
-```
-
-An advisory may be excepted only after a human risk decision has been
-recorded. Add its ID to `IGNORE_VULNS` in `scripts/run_dependency_audit.sh`
-with that decision cited on the same line. Never add an exception to make an
-unreviewed failure pass.
-
 ## Extending the validators
 
 When a change introduces new document types, identifiers, or structural rules,

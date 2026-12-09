@@ -1,5 +1,4 @@
 .venv/
-.venv-audit/
 __pycache__/
 .DS_Store
 site/

@@ -122,23 +122,6 @@
 
 ### Security
 
-- New `Dependency Audit` workflow (`.github/workflows/dependency-audit.yml`).
-  It audits the hash-locked toolchains `requirements-docs.txt` and
-  `requirements-audit.txt` with `pip-audit` against both the PyPI and OSV
-  advisory databases. It runs when those files or the audit tooling change,
-  and weekly, so it catches advisories published against an unchanged lock.
-  The job runs with a read-only token, does not persist checkout credentials,
-  and pins every action to a full commit SHA. It is not a required status
-  check; promoting it is a human branch-protection decision. pip-audit 2.10.1
-  is hash-locked in `requirements-audit.in`/`.txt`, separate from the docs
-  toolchain. `scripts/run_dependency_audit.sh` is shared by CI and local runs.
-  It audits each lock file on its own and reports every failing lock. It fails
-  closed on any finding, on any unauditable dependency, and when an advisory
-  service is unreachable. Its documented `IGNORE_VULNS` list admits an
-  exception only with a recorded human risk decision. The frozen
-  `history/original-sources/` manifests are out of scope. CONTRIBUTING.md
-  (root and portal) documents local use, and `.venv-audit/` is gitignored and
-  excluded from the local secret-file scan.
 - Dependabot alert triage (2026-11-15). Every advisory affecting the
   pre-PR #90 documentation lock is cleared on `main` by the already-merged
   PR #90. certifi 2026.10.18 clears GHSA-6q48-6c7w-9gw2, a critical advisory

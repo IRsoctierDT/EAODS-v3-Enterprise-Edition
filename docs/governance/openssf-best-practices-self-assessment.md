@@ -143,6 +143,6 @@ change; update the entry at bestpractices.dev in the same increment.
 Revision 2027-01-01: CodeQL evidence links and the weekly schedule now refer
 to `.github/workflows/codeql1.yml`, the repository's CodeQL configuration
 since PR #109. It analyzes `python` and `actions` with the
-security-and-quality suite and uploads results to code scanning;
-`.github/workflows/codeql.yml` is retained but disabled. Only these
+security-and-quality suite and uploads results to code scanning. The
+superseded `.github/workflows/codeql.yml` was removed afterwards. Only these
 references were updated. The criteria were not re-audited.

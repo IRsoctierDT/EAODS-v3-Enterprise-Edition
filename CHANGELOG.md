@@ -15,6 +15,18 @@
   to upload. `.github/workflows/codeql.yml` is unchanged and remains
   manually disabled.
 
+### Removed
+
+- `.github/workflows/codeql.yml`, the superseded CodeQL workflow. It was
+  manually disabled and configured never to upload results;
+  `.github/workflows/codeql1.yml` is the repository's CodeQL configuration.
+- `.github/dependabot.yml`, which had been left as an empty file when its
+  configuration was deleted on 2026-12-09. An empty file is not a valid
+  Dependabot configuration. With no configuration file, Dependabot version
+  updates for `pip` and `github-actions` are not scheduled; Dependabot
+  alerts and security updates are repository settings and are not affected
+  by this change.
+
 ### Changed
 
 - OpenSSF Best Practices self-assessment: the four CodeQL evidence links

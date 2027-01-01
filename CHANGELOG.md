@@ -4,12 +4,16 @@
 
 ### Fixed
 
-- Removed `.github/workflows/codeql1.yml` ("CodeQL Advanced", added in
-  PR #108). CodeQL default setup is enabled on the repository, and GitHub
-  rejects uploads from an advanced workflow while default setup is on, so
-  both of its jobs failed on every pull request. Default setup continues to
-  analyze Python and GitHub Actions. The older `.github/workflows/codeql.yml`
-  is unchanged and remains manually disabled.
+- `.github/workflows/codeql1.yml` ("CodeQL Advanced", added in PR #108) is
+  now the repository's CodeQL configuration and is hardened to match the
+  other workflows: actions pinned by commit SHA, a read-only default token,
+  checkout without persisted credentials, the `security-and-quality` query
+  suite, and `history/original-sources` excluded from analysis. Its jobs
+  failed on every pull request because CodeQL default setup was also
+  enabled and GitHub rejects advanced-configuration uploads in that state;
+  default setup must be turned off in repository settings for this workflow
+  to upload. `.github/workflows/codeql.yml` is unchanged and remains
+  manually disabled.
 
 ### Changed
 

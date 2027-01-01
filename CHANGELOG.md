@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- `.github/dependabot.yml` restored to its configuration from before
+  2026-12-09 (monthly version updates for `pip` and `github-actions`, five
+  open pull requests each). The file had been left empty, which is not a
+  valid Dependabot configuration, so the SHA-pinned actions and hash-pinned
+  Python requirements were receiving no automated update pull requests.
 - `.github/workflows/codeql1.yml` ("CodeQL Advanced", added in PR #108) is
   now the repository's CodeQL configuration and is hardened to match the
   other workflows: actions pinned by commit SHA, a read-only default token,
@@ -14,6 +19,12 @@
   default setup must be turned off in repository settings for this workflow
   to upload. `.github/workflows/codeql.yml` is unchanged and remains
   manually disabled.
+
+### Removed
+
+- `.github/workflows/codeql.yml`, the superseded CodeQL workflow. It was
+  manually disabled and configured never to upload results;
+  `.github/workflows/codeql1.yml` is the repository's CodeQL configuration.
 
 ### Changed
 

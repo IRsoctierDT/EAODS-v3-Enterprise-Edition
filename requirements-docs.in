@@ -12,7 +12,7 @@ PyYAML==6.0.3
 #   GHSA-f9j4-qggq-h239, GHSA-m64x-33q8-m5h7, GHSA-w8jc-g24h-crhw,
 #   GHSA-fx3j-rwgx-fr94, GHSA-gq48-pqfc-9p58.
 GitPython>=3.2.1
-urllib3>=2.8.0
+urllib3>=2.8.1
 # certifi 2026.10.18: GHSA-6q48-6c7w-9gw2 (critical; removes the emSign roots
 #   whose intermediate CA keys were compromised).
 certifi>=2026.11.20

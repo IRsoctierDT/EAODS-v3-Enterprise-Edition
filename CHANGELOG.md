@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Removed `.github/workflows/codeql1.yml` ("CodeQL Advanced", added in
+  PR #108). CodeQL default setup is enabled on the repository, and GitHub
+  rejects uploads from an advanced workflow while default setup is on, so
+  both of its jobs failed on every pull request. Default setup continues to
+  analyze Python and GitHub Actions. The older `.github/workflows/codeql.yml`
+  is unchanged and remains manually disabled.
+
 ### Changed
 
 - Roadmap THR-0004 section reconciled with the tracker: issues #86 and #87

@@ -4,6 +4,13 @@
 
 ### Changed
 
+- Roadmap THR-0004 section reconciled with the tracker: issues #86 and #87
+  were closed on 2026-11-15 while the roadmap still cited them as the open
+  tracking items for F-1 and F-2. Each finding is now split into a completed
+  design-and-registration increment (the work those issues delivered) and an
+  open validation-and-closure item. Findings F-1 and F-2 remain Open /
+  Unmitigated; no validation evidence, approval or finding closure is
+  asserted.
 - Portal navigation now lists the three history registration pages that
   PRs #44, #46 and #47 added without nav entries:
   `14_V173_VOLUME_TRANSMISSIONS_REGISTRATION.md`,

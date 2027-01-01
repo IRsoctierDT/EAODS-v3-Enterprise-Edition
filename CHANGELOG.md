@@ -14,6 +14,9 @@ findings and limitations.
 
 ### Fixed
 
+- Dependabot now updates every `github/codeql-action/*` step in one grouped
+  pull request. Separate pull requests for `init` and `analyze` cannot pass:
+  CodeQL rejects a workflow whose steps run different action versions.
 - `.github/dependabot.yml` restored to its configuration from before
   2026-12-09 (monthly version updates for `pip` and `github-actions`, five
   open pull requests each). The file had been left empty, which is not a

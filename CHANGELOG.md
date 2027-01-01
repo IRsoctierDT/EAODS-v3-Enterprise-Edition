@@ -17,6 +17,12 @@
 
 ### Changed
 
+- OpenSSF Best Practices self-assessment: the four CodeQL evidence links
+  and the weekly schedule now refer to `.github/workflows/codeql1.yml`, the
+  active CodeQL configuration since PR #109, instead of the disabled
+  `codeql.yml`. References only; the criteria were not re-audited. The
+  approved v1.0.0 release-readiness record is unchanged, because it
+  describes the repository as reviewed at that release.
 - Roadmap THR-0004 section reconciled with the tracker: issues #86 and #87
   were closed on 2026-11-15 while the roadmap still cited them as the open
   tracking items for F-1 and F-2. Each finding is now split into a completed

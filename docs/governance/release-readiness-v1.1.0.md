@@ -33,7 +33,7 @@ that could not be measured is marked **Not verified**.
 | Critical roadmap items complete | Partly met | Repository-maturity items are complete. Three THR-0004 governance items are open and are disclosed in section 6 |
 | All documentation validated | Met | `scripts/run_checks.sh` passes locally; `validate` is green on `main` |
 | CI/CD pipelines passing | Met | `validate`, Scorecard and the CodeQL analyses pass on `main` |
-| Security review completed | Met — with findings | Section 4. Findings R-1 and R-5 need an owner decision before approval |
+| Security review completed | Met — with findings | Section 4. Finding R-1 needs an owner decision before approval |
 | Release notes prepared | Met | `CHANGELOG.md` §1.1.0 |
 | Version tagged | Pending | Owner action after approval |
 | GitHub Release published | Pending | Published by the release workflow on tag |
@@ -51,6 +51,7 @@ reconciliation tools. Measured result on `a3b4478`:
 | Strict MkDocs build | Pass, no warnings |
 | Front-matter validation | Pass — 12 framework documents |
 | Traceability validation | Pass — 33 cited identifiers, 38 graph edges, 15 registered prefixes |
+| Preserved-source integrity | Pass — 576 files match their registered digests (added after finding R-5) |
 | Tool unit tests | Pass — `tools/dns_reconcile` (27 tests) and `tools/thirdparty_reconcile` (38 tests) |
 
 ## 4. Security review
@@ -76,13 +77,13 @@ reconciliation tools. Measured result on `a3b4478`:
 | R-2 | The `protection` ruleset lets the repository admin role and five integrations bypass it in all cases. One commit (`e2143cb`, 2026-12-09) reached `main` without a pull request, before that ruleset existed. | Low | **Open.** Owner decision on the bypass list. |
 | R-3 | Signed commits are not required on `main`. Carried from v1.0.0 finding F-2. | Low | **Accepted** at v1.0.0; unchanged. |
 | R-4 | Open code-scanning and Dependabot alerts were **not verified**: the review had no API access to them. | Unknown | **Open.** The owner confirms the Security tab before approval. |
-| R-5 | One preserved historical source no longer matches its registered checksum. See section 5. | Moderate | **Open.** Corpus integrity; needs an owner decision on restoration. |
+| R-5 | One preserved historical source did not match its registered checksum. See section 5. | Moderate | **Remediated 2027-01-01.** The original bytes were restored from tag `v1.0.0`, and `scripts/validate_preserved_sources.py` now fails the `validate` job on any mismatch. |
 | R-6 | The release workflow has not run since v1.0.0 and can only be exercised by pushing a tag. | Low | **Open.** Accepted risk or owner-run rehearsal. |
 | R-7 | Generated PDFs are not verified for tagging or reading order. Carried from v1.0.0 finding F-4. | Low | **Open.** |
 
-R-1 and R-5 contradict statements this repository publishes about itself.
-They are the two findings to resolve, or to accept explicitly, before
-approval.
+R-1 contradicts statements this repository publishes about itself. It is
+the finding to resolve, or to accept explicitly, before approval. R-5 was
+the other such finding and is remediated.
 
 ## 5. Content integrity
 
@@ -90,15 +91,22 @@ approval.
 |---|---|
 | Exception queue | 18 of 18 closed; unchanged since v1.0.0 |
 | Framework volumes | 12 v17.3 volumes; unchanged since v1.0.0 |
-| Preserved sources | `history/migration/checksums.sha256` registers 599 files under `history/original-sources/` and `history/source-archives/`. 576 are tracked in git; the other 23 (archives, `.DS_Store`, bytecode) are excluded by `.gitignore`, as at v1.0.0. **575 of the 576 match. One does not.** |
+| Preserved sources | `history/migration/checksums.sha256` registers 599 files under `history/original-sources/` and `history/source-archives/`. 576 are tracked in git; the other 23 (archives, `.DS_Store`, bytecode) are excluded by `.gitignore`, as at v1.0.0. At first measurement 575 of the 576 matched. After the restoration below, **all 576 match.** |
 
 The mismatch is
 `history/original-sources/EAODS-v3-repository-upgrade/requirements-docs.txt`.
 A Dependabot pull request (PR #76, merged 2026-09-08) changed its
 `mkdocs-material` pin from 9.6.14 to 9.7.7. The file at tag `v1.0.0` matches
 the registered digest; the file on `main` does not. Preserved sources are
-never to be rewritten, so this is recorded as finding R-5. The original bytes
-are recoverable from `v1.0.0`.
+never to be rewritten, so this was recorded as finding R-5. The original
+bytes were restored from `v1.0.0` on 2027-01-01, and a validator in the
+`validate` job now checks every registered preserved file on each pull
+request.
+
+The restored file pins `mkdocs-material==9.6.14`. It is frozen evidence and
+is never installed, but Dependabot may raise an alert on it again. Such an
+alert needs a recorded owner disposition; it must not be resolved by editing
+the file.
 
 ## 6. Known limitations at release
 
@@ -127,15 +135,15 @@ does not assert approval.
 
 The documentation is technically ready: all automated gates pass and the
 release notes are prepared. The release is **not recommended for approval as
-it stands**, because findings R-1 and R-5 leave published statements about
-branch enforcement and corpus integrity untrue. Resolving both, and
-confirming R-4, would leave executive approval as the remaining gate.
+it stands**, because finding R-1 leaves published statements about branch
+enforcement untrue. Resolving it, and confirming R-4, would leave executive
+approval as the remaining gate.
 
 ## 8. Sources and traceability
 
 | Source (repo-relative) | Contribution |
 |---|---|
-| `.github/workflows/docs-quality.yml` · `scripts/run_checks.sh` | The quality gate measured in section 3 |
+| `.github/workflows/docs-quality.yml` · `scripts/run_checks.sh` · `scripts/validate_preserved_sources.py` | The quality gate measured in section 3 |
 | `.github/workflows/codeql1.yml` · `.github/workflows/scorecard.yml` · `.github/workflows/release.yml` · `.github/dependabot.yml` | Configuration reviewed in section 4 |
 | `history/migration/checksums.sha256` | Registered digests compared in section 5 |
 | `docs/history/05_EXCEPTION_QUEUE.md` | Exception closure state cited in section 5 |

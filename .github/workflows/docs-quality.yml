@@ -43,6 +43,9 @@ jobs:
       - name: Validate engineering control register (Volume 11 schema)
         run: python scripts/validate_controls.py
 
+      - name: Verify preserved historical sources against registered digests
+        run: python scripts/validate_preserved_sources.py
+
       - name: Test DNS reconciliation tooling (PAT-0005)
         run: python -m unittest discover -s tools/dns_reconcile
 

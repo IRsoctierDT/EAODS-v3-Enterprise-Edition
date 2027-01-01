@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2027-01-01
+
+First feature release after general availability. It adds the first
+discovery-anchored threat model (THR-0004), the Engineering Control Register
+with two Proposed controls, a DNS lifecycle pattern and two read-only
+reconciliation tools, and it hardens the repository's CI and supply chain.
+THR-0004 is Proposed and its findings F-1 and F-2 remain Open / Unmitigated;
+see the v1.1.0 release-readiness record (EAODS-GOV-REL-002) for the open
+findings and limitations.
+
 ### Fixed
 
 - `.github/dependabot.yml` restored to its configuration from before
@@ -17,8 +27,7 @@
   failed on every pull request because CodeQL default setup was also
   enabled and GitHub rejects advanced-configuration uploads in that state;
   default setup must be turned off in repository settings for this workflow
-  to upload. `.github/workflows/codeql.yml` is unchanged and remains
-  manually disabled.
+  to upload.
 
 ### Removed
 
@@ -57,6 +66,8 @@
 
 ### Added
 
+- v1.1.0 release readiness and security review record (EAODS-GOV-REL-002),
+  in draft pending Program Owner approval.
 - Read-only third-party reconciliation tool `tools/thirdparty_reconcile/`,
   the reference implementation of EAODS-CTRL-000186 R6, R7 and R10 for
   THR-0004 finding F-2 (issue #87). For each supplier on the scope baseline

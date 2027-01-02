@@ -14,6 +14,14 @@ findings and limitations.
 
 ### Fixed
 
+- Preserved historical source
+  `history/original-sources/EAODS-v3-repository-upgrade/requirements-docs.txt`
+  restored to its original bytes from tag `v1.0.0`. A Dependabot security
+  update (PR #76, 2026-09-08) had changed a version pin in it, so it no
+  longer matched its registered SHA-256. A new validator,
+  `scripts/validate_preserved_sources.py`, runs in the `validate` job and
+  `scripts/run_checks.sh` and fails on any registered preserved file that is
+  modified or unexpectedly missing. All 576 tracked preserved files match.
 - Dependabot now updates every `github/codeql-action/*` step in one grouped
   pull request. Separate pull requests for `init` and `analyze` cannot pass:
   CodeQL rejects a workflow whose steps run different action versions.
